@@ -222,7 +222,7 @@ ${section(deprecated)}
     </main>
   </div>
 
-  <footer>Version ${version}. Created by Matthieu Aussaguel. <a href="${repo}/blob/master/LICENSE">MIT License</a>. Browser data from <a href="https://github.com/mdn/browser-compat-data">MDN</a>.</footer>
+  <footer>Version ${version}. Created by <a href="https://dellac.io">Matt Dellac</a>. <a href="${repo}/blob/master/LICENSE">MIT License</a>. Browser data from <a href="https://github.com/mdn/browser-compat-data">MDN</a>.</footer>
   <p id="status" role="status"></p>
   <script src="demo.js"></script>
 </body>

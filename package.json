@@ -9,7 +9,7 @@
     "css3"
   ],
   "license": "MIT",
-  "author": "Matthieu Aussaguel",
+  "author": "Matt Dellac (https://dellac.io)",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/dellacmatt/sass-css-mixins.git"

@@ -164,6 +164,6 @@ See [AGENTS.md](AGENTS.md) for how the repository works and how to release, and 
 
 ## License
 
-[MIT](LICENSE). Created by [Matthieu Aussaguel](http://www.mynameismatthieu.com).
+[MIT](LICENSE). Created by [Matt Dellac](https://dellac.io).
 
 The demo page uses [Bricolage Grotesque](docs/bricolage-LICENSE.txt), under the SIL Open Font License.
