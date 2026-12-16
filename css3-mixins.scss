@@ -1,132 +1,211 @@
-/* -------------------------------------------------------------
-  Sass CSS3 Mixins! The Cross-Browser CSS3 Sass Library
-  By: Matthieu Aussaguel, http://www.mynameismatthieu.com, @matthieu_tweets
+// Sass CSS Mixins
+// By: Matthieu Aussaguel, http://www.mynameismatthieu.com
+//
+// Mixins for modern CSS, plus shorthands for common CSS3 properties.
+// Requires Dart Sass 1.33 or later.
 
-  List of CSS3 Sass Mixins File to be @imported and @included as you need
-
-  The purpose of this library is to facilitate the use of CSS3 on different browsers avoiding HARD TO READ and NEVER
-  ENDING css files
-
-  note: All CSS3 Properties are being supported by Safari 5
-  more info: http://www.findmebyip.com/litmus/#css3-properties
-
-------------------------------------------------------------- */
-
+@use 'sass:color';
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:math';
+@use 'sass:meta';
+@use 'sass:string';
 
 ////
 /// @author Matthieu Aussaguel
-/// @group sass-css3-mixins
+/// @group sass-css-mixins
 ////
 
 
-/// Adds a browser prefix to the property
-/// @param {*} $property Property
-/// @param {*} $value Value
+// -----------------------------------------------------------------------------
+// Project defaults, set once with @use ... with (...)
+// -----------------------------------------------------------------------------
 
-@mixin css3-prefix($property, $value) {
-  -webkit-#{$property}: #{$value};
-   -khtml-#{$property}: #{$value};
-     -moz-#{$property}: #{$value};
-      -ms-#{$property}: #{$value};
-       -o-#{$property}: #{$value};
-          #{$property}: #{$value};
+/// Corner radius of gradient-border and border-radius
+/// @type Size
+$default-radius: 5px !default;
+
+/// Space used by auto-grid, wrapper and stack
+/// @type Size
+$default-space: 1rem !default;
+
+/// Color of smooth-shadow, a Sass color or a CSS variable
+/// @type Color
+$default-shadow-color: #000 !default;
+
+/// Combined opacity of smooth-shadow
+/// @type Number
+$default-shadow-opacity: 0.25 !default;
+
+/// Start color of vivid-gradient, gradient-text and gradient-border
+/// @type Color
+$default-start-color: #b81d55 !default;
+
+/// End color of vivid-gradient, gradient-text and gradient-border
+/// @type Color
+$default-end-color: #4361ee !default;
+
+/// Color of focus-ring
+/// @type Color
+$default-focus-color: currentColor !default;
+
+/// Duration of popover-transition and transition
+/// @type Time
+$default-duration: 0.2s !default;
+
+/// Set to true to hide the warnings from deprecated mixins
+/// @type Boolean
+$silence-deprecations: false !default;
+
+
+// -----------------------------------------------------------------------------
+// Helpers
+// -----------------------------------------------------------------------------
+
+$-warned: ();
+
+/// Warns once for each deprecated mixin
+/// @access private
+
+@mixin -deprecate($name, $instead) {
+  @if not $silence-deprecations and not list.index($-warned, $name) {
+    $-warned: list.append($-warned, $name) !global;
+    @warn '#{$name} is deprecated and will be removed in 2.0. Use plain CSS instead: #{$instead}';
+  }
 }
 
 
-/// Background Gradient
-/// @param {Color} $startColor [#3C3C3C] - Start Color
+/// Rounds to four decimals
+/// @access private
+
+@function -round($value) {
+  @return math.div(math.round($value * 10000), 10000);
+}
+
+
+/// Sets the opacity of a color. CSS variables and currentColor are left to the
+/// browser, since Sass does not know their value.
+/// @access private
+
+@function -fade($color, $opacity) {
+  @if $opacity >= 1 {
+    @return $color;
+  }
+
+  @if meta.type-of($color) == 'color' {
+    @return color.change($color, $alpha: $opacity);
+  }
+
+  @return color-mix(in srgb, #{$color} #{-round($opacity * 100) * 1%}, transparent);
+}
+
+
+/// Adds a unit to unitless numbers and returns any other value unchanged
+/// @access private
+/// @param {*} $value - Value
+/// @param {Number} $unit - One of the unit to add, e.g. 1px
+
+@function -with-unit($value, $unit) {
+  @if meta.type-of($value) == 'number' and math.is-unitless($value) {
+    @return $value * $unit;
+  }
+
+  @return $value;
+}
+
+
+/// Outputs a property with vendor prefixes, followed by the standard property.
+/// None of the other mixins need this; it is here for properties that still do.
+/// @param {String} $property - Property
+/// @param {*} $value - Value
+/// @param {List} $prefixes [webkit] - Vendor prefixes to output
+
+@mixin css3-prefix($property, $value, $prefixes: webkit) {
+  @each $prefix in $prefixes {
+    -#{$prefix}-#{$property}: #{$value};
+  }
+
+  #{$property}: #{$value};
+}
+
+
+/// Background Gradient, top to bottom
+/// @param {Color} $startColor [#3C3C3C] - Start Color, also the fallback background color
 /// @param {Color} $endColor [#999999] - End Color
 
 @mixin background-gradient($startColor: #3C3C3C, $endColor: #999999) {
-    background-color: $startColor;
-    background-image: -webkit-gradient(linear, left top, left bottom, from($startColor), to($endColor));
-    background-image: -webkit-linear-gradient(top, $startColor, $endColor);
-    background-image:    -moz-linear-gradient(top, $startColor, $endColor);
-    background-image:     -ms-linear-gradient(top, $startColor, $endColor);
-    background-image:      -o-linear-gradient(top, $startColor, $endColor);
-    background-image:         linear-gradient(top, $startColor, $endColor);
-    filter:            progid:DXImageTransform.Microsoft.gradient(startColorStr='#{$startColor}', endColorStr='#{$endColor}');
+  background-color: $startColor;
+  background-image: linear-gradient(to bottom, $startColor, $endColor);
 }
 
 
-/// Background Horizontal
-/// @param {Color} $startColor [#3C3C3C] - Start Color
+/// Background Horizontal, left to right
+/// @param {Color} $startColor [#3C3C3C] - Start Color, also the fallback background color
 /// @param {Color} $endColor [#999999] - End Color
 
 @mixin background-horizontal($startColor: #3C3C3C, $endColor: #999999) {
-    background-color: $startColor;
-    background-image: -webkit-gradient(linear, left top, right top, from($startColor), to($endColor));
-    background-image: -webkit-linear-gradient(left, $startColor, $endColor);
-    background-image:    -moz-linear-gradient(left, $startColor, $endColor);
-    background-image:     -ms-linear-gradient(left, $startColor, $endColor);
-    background-image:      -o-linear-gradient(left, $startColor, $endColor);
-    background-image:         linear-gradient(left, $startColor, $endColor);
-    filter:            progid:DXImageTransform.Microsoft.gradient(startColorStr='#{$startColor}', endColorStr='#{$endColor}', gradientType='1');
+  background-color: $startColor;
+  background-image: linear-gradient(to right, $startColor, $endColor);
 }
 
 
-/// Background Horizontal - inverse direction
-/// @param {Color} $startColor [#999999] - Start Color
+/// Background Horizontal - inverse direction, right to left
+/// @param {Color} $startColor [#999999] - Start Color, also the fallback background color
 /// @param {Color} $endColor [#3C3C3C] - End Color
 
 @mixin background-horizontal-inverse($startColor: #999999, $endColor: #3C3C3C) {
-    background-color: $startColor;
-    background-image: -webkit-gradient(linear, right top, left top, from($startColor), to($endColor));
-    background-image: -webkit-linear-gradient(right, $startColor, $endColor);
-    background-image:    -moz-linear-gradient(right, $startColor, $endColor);
-    background-image:     -ms-linear-gradient(right, $startColor, $endColor);
-    background-image:      -o-linear-gradient(right, $startColor, $endColor);
-    background-image:         linear-gradient(right, $startColor, $endColor);
-    filter:            progid:DXImageTransform.Microsoft.gradient(startColorStr='#{$endColor}', endColorStr='#{$startColor}', gradientType='1');
+  background-color: $startColor;
+  background-image: linear-gradient(to left, $startColor, $endColor);
 }
 
 
 /// Background Radial
-/// @param {Color} $startColor [#3C3C3C] - Start Color
+/// @param {Color} $startColor [#FFFFFF] - Start Color
 /// @param {Percentage} $startPos [0%] - Start position
-/// @param {Color} $endColor [#999999] - End Color
+/// @param {Color} $endColor [#000000] - End Color
 /// @param {Percentage} $endPos [100%] - End position
 
-@mixin background-radial($startColor: #FFFFFF, $startPos: 0%, $endColor: #000000, $endPos:100%) {
-    background: -moz-radial-gradient(center, ellipse cover, $startColor $startPos, $endColor $endPos);
-    background: -webkit-gradient(radial, center center, 0px, center center, 100%, color-stop($startPos,$startColor), color-stop($endPos,$endColor));
-    background: -webkit-radial-gradient(center, ellipse cover, $startColor $startPos,$endColor $endPos);
-    background: -o-radial-gradient(center, ellipse cover, $startColor $startPos,$endColor $endPos);
-    background: -ms-radial-gradient(center, ellipse cover, $startColor $startPos,$endColor $endPos);
-    background: radial-gradient(ellipse at center, $startColor $startPos,$endColor $endPos);
+@mixin background-radial($startColor: #FFFFFF, $startPos: 0%, $endColor: #000000, $endPos: 100%) {
+  background: radial-gradient(ellipse at center, $startColor $startPos, $endColor $endPos);
 }
 
 
 /// Background Size
-/// @param {Size} $width [100%] - Width
-/// @param {Size} $width [$width] - Height
-/// @require {mixin} css3-prefix
+/// @param {Size | String} $width [100%] - Width, or a keyword such as cover
+/// @param {Size} $height [$width] - Height, ignored when $width is a keyword
+/// @deprecated background-size: 100% auto;
 
 @mixin background-size($width: 100%, $height: $width) {
-  @if type-of($width) == 'number' and $height != null {
-    @include css3-prefix('background-size', $width $height);
+  @include -deprecate('background-size', 'background-size: 100% auto;');
+
+  @if meta.type-of($width) == 'number' and $height != null {
+    background-size: #{$width $height};
   } @else {
-    @include css3-prefix('background-size', $width);
+    background-size: #{$width};
   }
 }
 
 
 /// Background Color Opacity
-/// @param {Color} $color [100%] - Color
-/// @param {Double} $opacity [0.85] - Opacity
+/// @param {Color} $color [#000] - Color
+/// @param {Number} $opacity [0.85] - Opacity
+/// @deprecated background: rgb(0 0 0 / 85%);
 
 @mixin background-opacity($color: #000, $opacity: 0.85) {
-  background: $color;
-  background: rgba($color, $opacity);
+  @include -deprecate('background-opacity', 'background: rgb(0 0 0 / 85%);');
+
+  background: -fade($color, $opacity);
 }
 
 
 /// Border Radius
-/// @param {Size} $radius [5px] - Radius
-/// @require {mixin} css3-prefix
+/// @param {Size} $radius [$default-radius] - Radius
+/// @deprecated border-radius: 5px;
 
-@mixin border-radius($radius: 5px) {
-    @include css3-prefix('border-radius', $radius);
+@mixin border-radius($radius: $default-radius) {
+  @include -deprecate('border-radius', 'border-radius: 5px;');
+
+  border-radius: #{$radius};
 }
 
 
@@ -135,54 +214,47 @@
 /// @param {Size} $topRightRadius [5px] - Top Right
 /// @param {Size} $bottomLeftRadius [5px] - Bottom Left
 /// @param {Size} $bottomRightRadius [5px] - Bottom Right
+/// @deprecated border-radius: 1px 2px 3px 4px; (top left, top right, bottom right, bottom left)
 
 @mixin border-radius-separate($topLeftRadius: 5px, $topRightRadius: 5px, $bottomLeftRadius: 5px, $bottomRightRadius: 5px) {
-  -webkit-border-top-left-radius:     $topLeftRadius;
-  -webkit-border-top-right-radius:    $topRightRadius;
-  -webkit-border-bottom-right-radius: $bottomRightRadius;
-  -webkit-border-bottom-left-radius:  $bottomLeftRadius;
+  @include -deprecate('border-radius-separate', 'border-radius: 1px 2px 3px 4px; (top left, top right, bottom right, bottom left)');
 
-  -moz-border-radius-topleft:     $topLeftRadius;
-  -moz-border-radius-topright:    $topRightRadius;
-  -moz-border-radius-bottomright: $bottomRightRadius;
-  -moz-border-radius-bottomleft:  $bottomLeftRadius;
-
-  border-top-left-radius:     $topLeftRadius;
-  border-top-right-radius:    $topRightRadius;
+  border-top-left-radius: $topLeftRadius;
+  border-top-right-radius: $topRightRadius;
   border-bottom-right-radius: $bottomRightRadius;
-  border-bottom-left-radius:  $bottomLeftRadius;
+  border-bottom-left-radius: $bottomLeftRadius;
 }
 
 
-/// Box
-/// @param {*} $orient [horizontal] - Orientation
-/// @param {*} $pack [center] - Pack
-/// @param {*} $align [center] - Align
-/// @require {mixin} css3-prefix
+/// Box - a flex container.
+/// Accepts the 2009 flexbox keywords (horizontal, vertical, start, end, justify)
+/// as well as any modern flex-direction, justify-content or align-items value.
+/// @param {String} $orient [horizontal] - Orientation
+/// @param {String} $pack [center] - Alignment along the main axis
+/// @param {String} $align [center] - Alignment along the cross axis
 
 @mixin box($orient: horizontal, $pack: center, $align: center) {
-  display: -webkit-box;
-  display: -moz-box;
-  display: box;
+  $directions: ('horizontal': row, 'vertical': column);
+  $positions: ('start': flex-start, 'end': flex-end, 'justify': space-between);
 
-  @include css3-prefix('box-orient', $orient);
-  @include css3-prefix('box-pack', $pack);
-  @include css3-prefix('box-align', $align);
+  display: flex;
+  flex-direction: #{map.get($directions, $orient) or $orient};
+  justify-content: #{map.get($positions, $pack) or $pack};
+  align-items: #{map.get($positions, $align) or $align};
 }
 
 
 /// Box RGBA
-/// @param {Integer} $r [60] - Red
-/// @param {Integer} $g [3] - Green
-/// @param {Integer} $b [12] - Blue
-/// @param {Double} $opacity [0.23] - Opacity
-/// @param {Color} $color [#3C3C3C] - Color
+/// @param {Number} $r [60] - Red
+/// @param {Number} $g [3] - Green
+/// @param {Number} $b [12] - Blue
+/// @param {Number} $opacity [0.23] - Opacity
+/// @deprecated background-color: rgb(60 3 12 / 23%);
 
-@mixin box-rgba($r: 60, $g: 3, $b: 12, $opacity: 0.23, $color: #3C3C3C) {
-  background-color: transparent;
+@mixin box-rgba($r: 60, $g: 3, $b: 12, $opacity: 0.23) {
+  @include -deprecate('box-rgba', 'background-color: rgb(60 3 12 / 23%);');
+
   background-color: rgba($r, $g, $b, $opacity);
-            filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#{$color}',endColorstr='#{$color}');
-            zoom:   1;
 }
 
 
@@ -190,35 +262,42 @@
 /// @param {Size} $x [2px] - X
 /// @param {Size} $y [2px] - Y
 /// @param {Size} $blur [5px] - Blur
-/// @param {Color} $color [rgba(0,0,0,.4)] - Color
-/// @param {Boolean} $inset - Inset
+/// @param {Color} $color [rgba(0, 0, 0, 0.4)] - Color
+/// @param {String} $inset [""] - Pass inset for an inner shadow
+/// @deprecated box-shadow: 2px 2px 5px #000; or the smooth-shadow mixin
 
-@mixin box-shadow($x: 2px, $y: 2px, $blur: 5px, $color: rgba(0,0,0,.4), $inset: "") {
-  @if ($inset != "") {
-    @include css3-prefix('box-shadow', $inset $x $y $blur $color);
+@mixin box-shadow($x: 2px, $y: 2px, $blur: 5px, $color: rgba(0, 0, 0, 0.4), $inset: '') {
+  @include -deprecate('box-shadow', 'box-shadow: 2px 2px 5px #000; or the smooth-shadow mixin');
+
+  @if $inset != '' {
+    box-shadow: #{$inset $x $y $blur $color};
   } @else {
-    @include css3-prefix('box-shadow', $x $y $blur $color);
+    box-shadow: #{$x $y $blur $color};
   }
 }
 
 
 /// Box Sizing
-/// @param {*} $type [border-box] - Type
-/// @require {mixin} css3-prefix
+/// @param {String} $type [border-box] - Type
+/// @deprecated box-sizing: border-box;
 
 @mixin box-sizing($type: border-box) {
-  @include css3-prefix('box-sizing', $type);
+  @include -deprecate('box-sizing', 'box-sizing: border-box;');
+
+  box-sizing: #{$type};
 }
 
 
 /// Columns
-/// @param {Integer} $count [3] - Count
-/// @param {Integer} $gap [10] - Gap
-/// @require {mixin} css3-prefix
+/// @param {Number} $count [3] - Count
+/// @param {Size} $gap [10px] - Gap, unitless numbers are treated as px
+/// @deprecated columns: 3; column-gap: 10px;
 
-@mixin columns($count: 3, $gap: 10) {
-  @include css3-prefix('column-count', $count);
-  @include css3-prefix('column-gap', $gap);
+@mixin columns($count: 3, $gap: 10px) {
+  @include -deprecate('columns', 'columns: 3; column-gap: 10px;');
+
+  column-count: #{$count};
+  column-gap: #{-with-unit($gap, 1px)};
 }
 
 
@@ -226,152 +305,169 @@
 /// @param {Color} $colorOne [#3C3C3C] - Color One
 /// @param {Color} $colorTwo [#999999] - Color Two
 /// @param {Size} $radius [0] - Radius
-/// @require {mixin} css3-prefix
-/// @require {mixin} border-radius
 
 @mixin double-borders($colorOne: #3C3C3C, $colorTwo: #999999, $radius: 0) {
   border: 1px solid $colorOne;
-
-  @include css3-prefix('box-shadow', 0 0 0 1px $colorTwo);
-
-  @include border-radius( $radius );
+  box-shadow: 0 0 0 1px $colorTwo;
+  border-radius: $radius;
 }
 
 
-/// Flex
-/// @param {Integer} $value [1] - Value
-/// @require {mixin} css3-prefix
+/// Flex - sizing of a flex item
+/// @param {*} $value [1] - Any value of the flex property
+/// @deprecated flex: 1;
 
 @mixin flex($value: 1) {
-  @include css3-prefix('box-flex', $value);
+  @include -deprecate('flex', 'flex: 1;');
+
+  flex: #{$value};
 }
 
 
 /// Flip
-/// @param {Double} $scaleX [-1] - ScaleX
-/// @require {mixin} css3-prefix
+/// @param {Number} $scaleX [-1] - ScaleX
+/// @deprecated scale: -1 1;
 
 @mixin flip($scaleX: -1) {
-  @include css3-prefix('transform', scaleX($scaleX));
-  filter:            FlipH;
-  -ms-filter:        "FlipH";
+  @include -deprecate('flip', 'scale: -1 1;');
+
+  transform: scaleX($scaleX);
 }
 
 
-/// Font Face
-/// @param {Font} $fontFamily [myFont] - Font Family
-/// @param {String} $eotFileSrc ['myFont.eot'] - Eot File Source
-/// @param {String} $woffFileSrc ['myFont.woff'] - Woff File Source
-/// @param {String} $ttfFileSrc ['myFont.ttf'] - Ttf File Source
-/// @param {String} $svgFileSrc ['myFont.svg'] - Svg File Source
+/// Font Face - include it inside an @font-face rule
+/// @param {String} $fontFamily - Font Family
+/// @param {String} $woff2FileSrc [null] - Woff2 File Source
+/// @param {String} $woffFileSrc [null] - Woff File Source
+/// @param {String} $ttfFileSrc [null] - Ttf File Source
+/// @param {String} $display [swap] - font-display value
+/// @example scss
+///   @font-face {
+///     @include font-face('My Font', 'my-font.woff2', 'my-font.woff');
+///   }
 
-@mixin font-face($fontFamily: myFont, $eotFileSrc: 'myFont.eot', $woffFileSrc: 'myFont.woff', $ttfFileSrc: 'myFont.ttf', $svgFileSrc: 'myFont.svg', $svgFontID: '#myFont') {
+@mixin font-face($fontFamily, $woff2FileSrc: null, $woffFileSrc: null, $ttfFileSrc: null, $display: swap) {
+  $src: ();
+
+  // Before 1.0 the second argument was the Eot file.
+  @if $woff2FileSrc and string.index($woff2FileSrc, '.eot') {
+    @error 'font-face: Eot files are no longer supported, the second argument is now the Woff2 file. Got "#{$woff2FileSrc}".';
+  }
+
+  @each $format, $file in ('woff2': $woff2FileSrc, 'woff': $woffFileSrc, 'truetype': $ttfFileSrc) {
+    @if $file {
+      $src: list.append($src, url($file) format($format), comma);
+    }
+  }
+
+  @if list.length($src) == 0 {
+    @error 'font-face: pass at least one font file for "#{$fontFamily}".';
+  }
+
   font-family: $fontFamily;
-  src: url($eotFileSrc)  format('eot'),
-       url($woffFileSrc) format('woff'),
-       url($ttfFileSrc)  format('truetype'),
-       url($svgFileSrc + $svgFontID) format('svg');
+  src: $src;
+  font-display: #{$display};
 }
 
 
 /// Opacity
-/// @param {Double} $opacity [0.5] - Opacity
-/// @require {mixin} css3-prefix
+/// @param {Number} $opacity [0.5] - Opacity
+/// @deprecated opacity: 0.5;
 
 @mixin opacity($opacity: 0.5) {
-    $opacityMultiplied: ($opacity * 100);
+  @include -deprecate('opacity', 'opacity: 0.5;');
 
-    filter:         alpha(opacity=$opacityMultiplied);
-    -ms-filter:     "progid:DXImageTransform.Microsoft.Alpha(Opacity=" + $opacityMultiplied + ")";
-    @include css3-prefix('opacity', $opacity);
+  opacity: #{$opacity};
 }
 
 
-/// Outline Radius
-/// @param {Size} $radius [5px] - Radius
-/// @require {mixin} css3-prefix
-
-@mixin outline-radius($radius: 5px) {
-  @include css3-prefix('outline-radius', $radius);
-}
-
-
-/// Resize
-/// @param {*} $directoin [both] - Direction
-/// @require {mixin} css3-prefix
+/// Resize - only applies to elements whose overflow is not visible
+/// @param {String} $direction [both] - Direction
+/// @deprecated resize: both;
 
 @mixin resize($direction: both) {
-  @include css3-prefix('resize', $direction);
+  @include -deprecate('resize', 'resize: both;');
+
+  resize: #{$direction};
 }
 
 
 /// Rotate
-///
-/// CSS Matrix Rotation Calculator http://www.boogdesign.com/examples/transforms/matrix-calculator.html
-/// @param {Double} $deg [0] - Degree
-/// @param {Double} $m11 [0] - M11
-/// @param {Double} $m12 [0] - M12
-/// @param {Double} $m21 [0] - M21
-/// @param {Double} $m22 [0] - M22
-/// @require {mixin} css3-prefix
+/// @param {Number} $deg [0] - Angle, unitless numbers are treated as deg
+/// @deprecated rotate: 45deg;
 
-@mixin rotate($deg: 0, $m11: 0, $m12: 0, $m21: 0, $m22: 0) {
-  @include css3-prefix('transform', rotate($deg + deg));
-  filter: progid:DXImageTransform.Microsoft.Matrix(
-       M11=#{$m11}, M12=#{$m12}, M21=#{$m21}, M22=#{$m22}, sizingMethod='auto expand');
-    zoom: 1;
+@mixin rotate($deg: 0) {
+  @include -deprecate('rotate', 'rotate: 45deg;');
+
+  transform: rotate(#{-with-unit($deg, 1deg)});
 }
 
 
 /// Text Shadow
 /// @param {Size} $x [2px] - X
 /// @param {Size} $y [2px] - Y
-/// @param {Size} $blur [2px] - Blur
-/// @param {Color} $color [rgba(0,0,0,.4)] - Color
+/// @param {Size} $blur [5px] - Blur
+/// @param {Color} $color [rgba(0, 0, 0, 0.4)] - Color
+/// @deprecated text-shadow: 2px 2px 5px #000;
 
-@mixin text-shadow($x: 2px, $y: 2px, $blur: 5px, $color: rgba(0,0,0,.4)) {
-    text-shadow: $x $y $blur $color;
+@mixin text-shadow($x: 2px, $y: 2px, $blur: 5px, $color: rgba(0, 0, 0, 0.4)) {
+  @include -deprecate('text-shadow', 'text-shadow: 2px 2px 5px #000;');
+
+  text-shadow: $x $y $blur $color;
 }
 
 
 /// Transform
 /// @param {List} $params - Params
-/// @require {mixin} css3-prefix
+/// @deprecated transform: scale(2);
 
 @mixin transform($params) {
-  @include css3-prefix('transform', $params);
+  @include -deprecate('transform', 'transform: scale(2);');
+
+  transform: #{$params};
 }
 
 
 /// Transform-Origin
 /// @param {List} $params - Params
-/// @require {mixin} css3-prefix
+/// @deprecated transform-origin: left top;
 
 @mixin transform-origin($params) {
-  @include css3-prefix('transform-origin', $params);
+  @include -deprecate('transform-origin', 'transform-origin: left top;');
+
+  transform-origin: #{$params};
 }
 
 
-// Transform-Style
-/// @param {List} $params - Params
-/// @require {mixin} css3-prefix
+/// Transform-Style
+/// @param {String} $style [preserve-3d] - Style
+/// @deprecated transform-style: preserve-3d;
 
 @mixin transform-style($style: preserve-3d) {
-  @include css3-prefix('transform-style', $style);
+  @include -deprecate('transform-style', 'transform-style: preserve-3d;');
+
+  transform-style: #{$style};
 }
 
+
 /// Transition
-/// @param {List} $properties - Properties
-/// @require {mixin} css3-prefix
+/// @param {ArgList} $properties [all 0.2s ease-in-out] - One or more transitions,
+///   or the parts of a single transition as separate arguments
+/// @example scss
+///   @include transition(color 0.5s ease-in, opacity 1s); // two transitions
+///   @include transition(color, 0.5s, ease-in);           // one transition
+/// @deprecated transition: color 0.2s;
 
 @mixin transition($properties...) {
+  @include -deprecate('transition', 'transition: color 0.2s;');
 
-  @if length($properties) >= 1 {
-    @include css3-prefix('transition', $properties);
-  }
-
-  @else {
-    @include css3-prefix('transition',  "all 0.2s ease-in-out 0s");
+  @if list.length($properties) == 0 {
+    transition: all $default-duration ease-in-out;
+  } @else if list.length($properties) > 1 and meta.type-of(list.nth($properties, 2)) == 'number' {
+    // A lone duration is never a transition of its own, so these are the parts of one.
+    transition: #{list.join($properties, (), $separator: space)};
+  } @else {
+    transition: #{$properties};
   }
 }
 
@@ -381,35 +477,22 @@
 /// @param {Color} $colorTwo [#999999] - Color Two
 /// @param {Color} $colorThree [#000000] - Color Three
 /// @param {Size} $radius [0] - Radius
-/// @require {mixin} border-radius
-/// @require {mixin} css3-prefix
 
 @mixin triple-borders($colorOne: #3C3C3C, $colorTwo: #999999, $colorThree: #000000, $radius: 0) {
-    border: 1px solid $colorOne;
-
-    @include border-radius($radius);
-
-    @include css3-prefix('box-shadow', "0 0 0 1px #{$colorTwo}, 0 0 0 2px #{$colorThree}");
+  border: 1px solid $colorOne;
+  box-shadow: 0 0 0 1px $colorTwo, 0 0 0 2px $colorThree;
+  border-radius: $radius;
 }
 
 
 /// Keyframes
-/// @param {*} $animation-name - Animation name
-/// @content [Animation css]
+/// @param {String} $animation-name - Animation name
+/// @content Animation css
+/// @deprecated @keyframes name { ... }
 
 @mixin keyframes($animation-name) {
-  @-webkit-keyframes #{$animation-name} {
-    @content;
-  }
-  @-moz-keyframes #{$animation-name} {
-    @content;
-  }
-  @-ms-keyframes #{$animation-name} {
-    @content;
-  }
-  @-o-keyframes #{$animation-name} {
-    @content;
-  }
+  @include -deprecate('keyframes', '@keyframes name { ... }');
+
   @keyframes #{$animation-name} {
     @content;
   }
@@ -417,9 +500,374 @@
 
 
 /// Animation
-/// @param {*} $str - name duration timing-function delay iteration-count direction fill-mode play-state ([http://www.w3schools.com/cssref/css3_pr_animation.asp](http://www.w3schools.com/cssref/css3_pr_animation.asp))
-/// @require {mixin} css3-prefix
+/// @param {List} $str - Any value of the animation property
+/// @link https://developer.mozilla.org/docs/Web/CSS/animation
+/// @deprecated animation: name 1s;
 
 @mixin animation($str) {
-  @include css3-prefix('animation', $str);
+  @include -deprecate('animation', 'animation: name 1s;');
+
+  animation: #{$str};
+}
+
+
+// -----------------------------------------------------------------------------
+// Layout
+// -----------------------------------------------------------------------------
+
+/// Auto Grid - equal columns that wrap when they would get narrower than $min
+/// @param {Size} $min [16rem] - Smallest column width
+/// @param {Size} $gap [$default-space] - Gap
+
+@mixin auto-grid($min: 16rem, $gap: $default-space) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(#{$min}, 100%), 1fr));
+  gap: $gap;
+}
+
+
+/// Wrapper - centered content with a maximum width and space at the sides
+/// @param {Size} $max [75rem] - Maximum width
+/// @param {Size} $gutter [$default-space] - Minimum space on each side
+
+@mixin wrapper($max: 75rem, $gutter: $default-space) {
+  width: min(#{$max}, 100% - 2 * #{$gutter});
+  margin-inline: auto;
+}
+
+
+/// Stack - even vertical space between children, none before the first or after the last
+/// @param {Size} $space [$default-space] - Space
+
+@mixin stack($space: $default-space) {
+  > * {
+    margin-block: 0;
+  }
+
+  > * + * {
+    margin-block-start: $space;
+  }
+}
+
+
+/// Full Bleed - stretches a child of a centered column to the edges of the window.
+/// Where scrollbars take up space, also set overflow-x: clip on the body.
+
+@mixin full-bleed {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+}
+
+
+// -----------------------------------------------------------------------------
+// Fluid sizing
+// -----------------------------------------------------------------------------
+
+/// Converts px to rem, so that fluid sizes follow the reader's font size setting
+/// @access private
+
+@function -to-rem($value) {
+  @if meta.type-of($value) == 'number' {
+    @if math.unit($value) == 'rem' {
+      @return $value;
+    }
+
+    @if math.unit($value) == 'px' {
+      @return math.div($value, 16px) * 1rem;
+    }
+  }
+
+  @error 'fluid: expected a px or rem value, got "#{meta.inspect($value)}".';
+}
+
+
+/// Fluid - a size that grows with the window, for any property
+/// @param {Size} $min - Size at $from and below, in px or rem
+/// @param {Size} $max - Size at $to and above, in px or rem
+/// @param {Size} $from [320px] - Window width where it starts to change
+/// @param {Size} $to [1280px] - Window width where it stops
+/// @return {String} A clamp() expression
+/// @example scss
+///   padding: fluid(16px, 48px);
+
+@function fluid($min, $max, $from: 320px, $to: 1280px) {
+  $min: -to-rem($min);
+  $max: -to-rem($max);
+  $from: -to-rem($from);
+  $to: -to-rem($to);
+
+  @if $from == $to {
+    @error 'fluid: $from and $to must be different widths.';
+  }
+
+  $slope: math.div($max - $min, $to - $from);
+  $base: -round($min - $slope * $from);
+  $rate: -round($slope * 100vw);
+
+  @return clamp(#{math.min($min, $max)}, #{$base} + #{$rate}, #{math.max($min, $max)});
+}
+
+
+/// Fluid Type - a font size that grows with the window
+/// @param {Size} $min [1rem] - Smallest size, in px or rem
+/// @param {Size} $max [1.5rem] - Largest size, in px or rem
+/// @param {Size} $from [320px] - Window width where it starts to grow
+/// @param {Size} $to [1280px] - Window width where it stops
+/// @require {function} fluid
+
+@mixin fluid-type($min: 1rem, $max: 1.5rem, $from: 320px, $to: 1280px) {
+  font-size: fluid($min, $max, $from, $to);
+}
+
+
+// -----------------------------------------------------------------------------
+// Color and light
+// -----------------------------------------------------------------------------
+
+/// Smooth Shadow - several soft layers instead of one hard edged shadow
+/// @param {Size} $distance [32px] - How far the shadow falls
+/// @param {Number} $opacity [$default-shadow-opacity] - Combined opacity of the layers
+/// @param {Color} $color [$default-shadow-color] - Color
+/// @param {Number} $layers [5] - Number of layers
+
+@mixin smooth-shadow($distance: 32px, $opacity: $default-shadow-opacity, $color: $default-shadow-color, $layers: 5) {
+  $shadows: ();
+
+  @for $i from 1 through $layers {
+    $step: math.div($i, $layers);
+    $y: -round($distance * $step * $step);
+    $shadows: list.append($shadows, 0 $y ($y * 2) -fade($color, -round(math.div($opacity, $layers))), comma);
+  }
+
+  box-shadow: $shadows;
+}
+
+
+/// Vivid Gradient - blends through OKLCH, so the middle stays colorful instead of gray.
+/// Older browsers get a regular gradient.
+/// @param {Color} $startColor [$default-start-color] - Start Color, also the fallback background color
+/// @param {Color} $endColor [$default-end-color] - End Color
+/// @param {String} $direction [to right] - Direction or angle
+
+@mixin vivid-gradient($startColor: $default-start-color, $endColor: $default-end-color, $direction: to right) {
+  background-color: $startColor;
+  background-image: linear-gradient($direction, $startColor, $endColor);
+  background-image: linear-gradient(#{$direction} in oklch, $startColor, $endColor);
+}
+
+
+/// Gradient Text
+/// @param {Color} $startColor [$default-start-color] - Start Color
+/// @param {Color} $endColor [$default-end-color] - End Color
+/// @param {String} $direction [to right] - Direction or angle
+
+@mixin gradient-text($startColor: $default-start-color, $endColor: $default-end-color, $direction: to right) {
+  background-image: linear-gradient($direction, $startColor, $endColor);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+
+/// Gradient Border - works with rounded corners, unlike border-image
+/// @param {Color} $startColor [$default-start-color] - Start Color
+/// @param {Color} $endColor [$default-end-color] - End Color
+/// @param {Size} $width [2px] - Border width
+/// @param {Size} $radius [$default-radius] - Radius
+/// @param {Color} $background [#fff] - Fill, must be opaque to hide the gradient behind it
+/// @param {String} $direction [to right] - Direction or angle
+
+@mixin gradient-border($startColor: $default-start-color, $endColor: $default-end-color, $width: 2px, $radius: $default-radius, $background: #fff, $direction: to right) {
+  border: $width solid transparent;
+  border-radius: $radius;
+  background:
+    linear-gradient($background, $background) padding-box,
+    linear-gradient($direction, $startColor, $endColor) border-box;
+}
+
+
+/// Glass - blurs whatever is behind the element
+/// @param {Color} $color [#fff] - Tint
+/// @param {Number} $opacity [0.6] - Tint opacity, keep it high enough for text to stay readable
+/// @param {Size} $blur [12px] - Blur
+
+@mixin glass($color: #fff, $opacity: 0.6, $blur: 12px) {
+  background-color: -fade($color, $opacity);
+  border: 1px solid -fade($color, math.div($opacity, 2));
+  -webkit-backdrop-filter: blur($blur) saturate(1.5);
+  backdrop-filter: blur($blur) saturate(1.5);
+}
+
+
+/// Light Dark - one color for light mode and one for dark.
+/// Needs color-scheme: light dark on the root element. Older browsers get the light color.
+/// @param {String} $property - Property, or a custom property such as --text
+/// @param {Color} $light - Color in light mode
+/// @param {Color} $dark - Color in dark mode
+
+@mixin light-dark($property, $light, $dark) {
+  #{$property}: #{$light};
+
+  // Browsers accept anything in a custom property, so it needs its own check.
+  @if string.index(#{$property}, '--') == 1 {
+    @supports (color: light-dark(#000, #fff)) {
+      #{$property}: light-dark(#{$light}, #{$dark});
+    }
+  } @else {
+    #{$property}: light-dark(#{$light}, #{$dark});
+  }
+}
+
+
+// -----------------------------------------------------------------------------
+// Accessibility
+// -----------------------------------------------------------------------------
+
+/// Styles shared by both forms of visually-hidden
+/// @access private
+
+@mixin -visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+
+/// Visually Hidden - out of sight but still read by screen readers
+/// @param {Boolean} $focusable [false] - Show it while it has focus, for skip links
+
+@mixin visually-hidden($focusable: false) {
+  @if $focusable {
+    &:not(:focus, :focus-within) {
+      @include -visually-hidden;
+    }
+  } @else {
+    @include -visually-hidden;
+  }
+}
+
+
+/// Focus Ring - an outline for keyboard users
+/// @param {Color} $color [$default-focus-color] - Color
+/// @param {Size} $width [3px] - Width
+/// @param {Size} $offset [3px] - Distance from the element
+
+@mixin focus-ring($color: $default-focus-color, $width: 3px, $offset: 3px) {
+  &:focus-visible {
+    outline: $width solid $color;
+    outline-offset: $offset;
+  }
+}
+
+
+/// Tap Target - grows the clickable area of a small control without changing its looks.
+/// Uses ::after, so it does not work on inputs or with overflow: hidden.
+/// @param {Size} $size [44px] - Smallest width and height of the clickable area
+
+@mixin tap-target($size: 44px) {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, #{$size});
+    height: max(100%, #{$size});
+    transform: translate(-50%, -50%);
+  }
+}
+
+
+/// Motion Safe - styles for people who have not asked for reduced motion
+/// @content Animations and transitions
+
+@mixin motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+
+// -----------------------------------------------------------------------------
+// Modern CSS
+// -----------------------------------------------------------------------------
+
+/// Query Container - lets descendants respond to this element's width
+/// @param {String} $name [null] - Name, to target it from deeper down
+
+@mixin query-container($name: null) {
+  container-type: inline-size;
+  container-name: $name;
+}
+
+
+/// Container Up - styles for when the nearest query container is at least $min wide
+/// @param {Size} $min - Container width
+/// @param {String} $name [null] - Name of a specific container
+/// @content Styles
+
+@mixin container-up($min, $name: null) {
+  @container #{$name} (min-width: #{$min}) {
+    @content;
+  }
+}
+
+
+/// Scroll Reveal - fades and slides an element in as it scrolls into view.
+/// The element is simply visible in browsers without scroll-driven animations
+/// and for people who prefer reduced motion.
+/// @param {Size} $distance [48px] - How far it slides up
+/// @param {String} $end [cover 30%] - Scroll position where it is fully visible
+
+@mixin scroll-reveal($distance: 48px, $end: cover 30%) {
+  @include motion-safe {
+    @supports (animation-timeline: view()) {
+      --scroll-reveal-distance: #{$distance};
+      animation: scroll-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% $end;
+    }
+  }
+
+  @at-root {
+    @keyframes scroll-reveal {
+      from {
+        opacity: 0;
+        transform: translateY(var(--scroll-reveal-distance));
+      }
+    }
+  }
+}
+
+
+/// Popover Transition - animates a popover or dialog both when it opens and when it closes.
+/// Older browsers show and hide it without animation.
+/// @param {Time} $duration [$default-duration] - Duration
+/// @param {List} $from [translateY(8px)] - Transform while closed
+
+@mixin popover-transition($duration: $default-duration, $from: translateY(8px)) {
+  opacity: 0;
+  transform: $from;
+
+  @include motion-safe {
+    transition: opacity $duration, transform $duration, overlay $duration, display $duration;
+    transition-behavior: allow-discrete;
+  }
+
+  &:is(:popover-open, [open]) {
+    opacity: 1;
+    transform: none;
+
+    @starting-style {
+      opacity: 0;
+      transform: $from;
+    }
+  }
 }

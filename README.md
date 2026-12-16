@@ -1,172 +1,169 @@
-# [Sass CSS3 Mixins! The Cross-Browser CSS3 Sass Library](http://mynameismatthieu.com/sass-css3-mixins/)
+# Sass CSS Mixins
 
-By: [Matthieu Aussaguel](http://www.mynameismatthieu.com), [@mattaussaguel](https://twitter.com/#!/mattaussaguel)
+Sass mixins for the CSS that is hard to remember: fluid type, smooth shadows, vivid gradients, container queries, accessible motion and more. One file, no dependencies, plain CSS out.
 
-List of CSS3 Sass Mixins File to be `@imported` and `@included` as you need
+No Sass? **[The demo page](https://dellacmatt.github.io/sass-css-mixins/)** has every one as plain CSS to copy, with sliders, browser support and an explanation of how it works.
 
-The purpose of this library is to facilitate the use of CSS3 on different browsers avoiding HARD TO READ and NEVER
-ENDING css files
+Formerly `sass-css3-mixins`. Upgrading from 0.x? See [what changed in 1.0](#upgrading-from-0x).
 
-Note:All CSS3 Properties are being supported by Safari 5
-more info: http://www.findmebyip.com/litmus/#css3-properties
+## Install
 
-## Version
-
-v0.2
-
-## Website URL
-
-http://mynameismatthieu.com/sass-css3-mixins/
-
-## Mixins available:
-
-<table>
- <tr>
-   <th>Mixins</th>
-   <th>Arguments (with default values)</th>
- </tr>
- 
- <tr>
-   <td>css3-prefix</td>
-   <td>Will add browser specific prefixes to supplied property (and will set it to supplied value)</td>
- </tr>
- <tr>
-   <td>background-gradient</td>
-   <td>Start Color: #3C3C3C, End Color: #999999</td>
- </tr>
- <tr>
-   <td>background-horizontal</td>
-   <td>Start Color: #3C3C3C, End Color: #999999</td>
- </tr>
- <tr>
-   <td>background-horizontal-inverse</td>
-   <td>Start Color: #999999, End Color: #3C3C3C</td>
- </tr>
- <tr>
-   <td>background-radial</td>
-   <td>Start Color: #FFFFFF, Start position: 0%, End Color: #000000, End position: 100%</td>
- </tr>
-  <tr>
-   <td>background-size</td>
-   <td>Width: 100%, Height: 100%</td>
- </tr>
- <tr>
-   <td>background-opacity</td>
-   <td>Color: #000, Opacity: .85</td>
- </tr>
- <tr>
-   <td>border-radius</td>
-   <td>Radius: 5px</td>
- </tr>
- <tr>
-   <td>border-radius-separate</td>
-   <td>Top Left: 5px, Top Right: 5px, Bottom Left: 5px, Bottom Right: 5px</td>
- </tr>
- <tr>
-   <td>box</td>
-   <td>Orientation: horizontal, Pack: center, Align: center</td>
- </tr>
- <tr>
-   <td>box-rgba</td>
-   <td>R: 60, G: 3, B: 12, Opacity: 0.23, Color: #3C3C3C</td>
- </tr>
- <tr>
-   <td>box-shadow</td>
-   <td>X: 2px, Y: 2px, Blur: 5px, Color: rgba(0,0,0,.4)</td>
- </tr>
- <tr>
-   <td>box-sizing</td>
-   <td>Type: border-box</td>
- </tr>
- <tr>
-   <td>columns</td>
-   <td>Count: 3, Gap: 10</td>
- </tr>
- <tr>
-   <td>double-borders</td>
-   <td>Color One: #3C3C3C, Color Two: #999999, Radius: 0</td>
- </tr>
- <tr>
-   <td>flex</td>
-   <td>Value: 1</td>
- </tr>
- <tr>
-   <td>flip</td>
-   <td>Value: ScaleX: -1</td>
- </tr>
- <tr>
-   <td>font-face</td>
-   <td>Value: Font Family: myFont, Eot File Src: myFont.eot, Woff File Src: myFont.woff, Ttf File Src: myFont.ttf</td>
- </tr>
- <tr>
-   <td>opacity</td>
-   <td>Opacity: 0.5</td>
- </tr>
- <tr>
-   <td>outline-radius</td>
-   <td>Radius: 5px</td>
- </tr>
- <tr>
-   <td>resize</td>
-   <td>Direction: both</td>
- </tr>
- <tr>
-   <td>rotate</td>
-   <td>Degree: 0, M11: 0, M12: 0, M21: 0, M22: 0</td>
- </tr>
- <tr>
-   <td>text-shadow</td>
-   <td>X: 2px, Y: 2px, Blur: 5px, Color: rgba(0,0,0,.4)</td>
- </tr>
- <tr>
-   <td>transform</td>
-   <td>Parameters: null</td>
- </tr>
- <tr>
-   <td>transform-style</td>
-   <td>Style: preserve-3d</td>
- </tr>
- <tr>
-   <td>transition</td>
-   <td>What: all, Length: 1s, Easing: ease-in-out</td>
- </tr>
- <tr>
-   <td>triple-borders</td>
-   <td>Color One: #3C3C3C, Color Two: #999999, Color Three: #000000, Radius: 0</td>
- </tr>
- <tr>
-   <td>keyframes</td>
-   <td>Animation name - pass animation css as body</td>
- </tr>
- <tr>
-   <td>animation</td>
-   <td>name duration timing-function delay iteration-count direction fill-mode play-state (http://www.w3schools.com/cssref/css3_pr_animation.asp)</td>
- </tr>
-</table>
-
-## Examples and Instructions
-
-```sass
-   // Import the mixins
-   @import "css3-mixins.scss"
-
-   // Call Mixins
-   @include opacity();
-   @include border-radius(3px); 
-   @include transition(color, .5s, ease-in);
+```sh
+npm install sass-css-mixins
 ```
 
-## Changelog
+Or copy [css3-mixins.scss](css3-mixins.scss) into your project.
 
-* Initial Release
-* Beta Release
+## Use
 
-## Licence
+```scss
+@use 'pkg:sass-css-mixins' as *; // or the path to css3-mixins.scss
 
-Copyright &copy; 2013 Matthieu Aussaguel
+.button {
+  padding: fluid(12px, 20px);
+  @include fluid-type(16px, 20px);
+  @include vivid-gradient(#4361ee, #ffb703);
+  @include smooth-shadow(16px);
+  @include focus-ring;
+}
+```
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The file needs Dart Sass 1.33 or later. `pkg:` URLs need 1.71 or later with the [Node package importer](https://sass-lang.com/documentation/at-rules/use/#node-js-package-importer) turned on: `sass --pkg-importer=node`.
 
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+### Project defaults
 
-THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+Set your own look once, where you first load the library:
+
+```scss
+@use 'pkg:sass-css-mixins' as * with (
+  $default-radius: 12px,
+  $default-shadow-color: var(--shadow)
+);
+```
+
+| Setting | Default |
+| --- | --- |
+| `$default-radius` | `5px` |
+| `$default-space` | `1rem` |
+| `$default-shadow-color` | `#000` |
+| `$default-shadow-opacity` | `0.25` |
+| `$default-start-color` | `#b81d55` |
+| `$default-end-color` | `#4361ee` |
+| `$default-focus-color` | `currentColor` |
+| `$default-duration` | `0.2s` |
+| `$silence-deprecations` | `false` |
+
+Sass only allows `with` the first time a file is loaded. In a larger project, put it in one file that the others load with `@forward`.
+
+Any color can be a CSS variable. `glass` and `smooth-shadow` then use `color-mix()`, which needs Chrome 111, Firefox 113 or Safari 16.2.
+
+## Use it with AI agents
+
+Give your coding agent the skill:
+
+```sh
+npx skills add dellacmatt/sass-css-mixins
+```
+
+Or point it at [llms.txt](https://dellacmatt.github.io/sass-css-mixins/llms.txt), which also ships in the package as `docs/llms.txt`. It has every mixin with its arguments, browser support, an example and the exact CSS it compiles to. It is generated from the library and checked by the tests, so it stays correct.
+
+## Mixins
+
+### Modern CSS
+
+| Mixin | Arguments and defaults |
+| --- | --- |
+| `auto-grid` | Smallest column: `16rem`, gap: `$default-space` |
+| `wrapper` | Maximum width: `75rem`, side space: `$default-space` |
+| `stack` | Space: `$default-space` |
+| `full-bleed` | None |
+| `fluid-type` | Smallest: `1rem`, largest: `1.5rem`, from window width: `320px`, to: `1280px` |
+| `smooth-shadow` | Distance: `32px`, opacity: `$default-shadow-opacity`, color: `$default-shadow-color`, layers: `5` |
+| `vivid-gradient` | Start color: `$default-start-color`, end color: `$default-end-color`, direction: `to right` |
+| `gradient-text` | Start color: `$default-start-color`, end color: `$default-end-color`, direction: `to right` |
+| `gradient-border` | Start color: `$default-start-color`, end color: `$default-end-color`, width: `2px`, radius: `$default-radius`, background: `#fff`, direction: `to right` |
+| `glass` | Color: `#fff`, opacity: `0.6`, blur: `12px` |
+| `light-dark` | Property or custom property, light color, dark color. Needs `color-scheme: light dark` on `:root` |
+| `visually-hidden` | Show on focus: `false` |
+| `focus-ring` | Color: `$default-focus-color`, width: `3px`, offset: `3px` |
+| `tap-target` | Size: `44px` |
+| `motion-safe` | Takes a block of styles |
+| `query-container` | Name: none |
+| `container-up` | Minimum width, name: none. Takes a block of styles |
+| `scroll-reveal` | Distance: `48px`, end: `cover 30%` |
+| `popover-transition` | Duration: `$default-duration`, transform while closed: `translateY(8px)` |
+
+The `fluid` function gives you the same scaling as `fluid-type` for any property: `padding: fluid(16px, 48px)`.
+
+### Classics
+
+| Mixin | Arguments and defaults |
+| --- | --- |
+| `background-gradient` | Start color: `#3C3C3C`, end color: `#999999` |
+| `background-horizontal` | Start color: `#3C3C3C`, end color: `#999999` |
+| `background-horizontal-inverse` | Start color: `#999999`, end color: `#3C3C3C` |
+| `background-radial` | Start color: `#FFFFFF`, start position: `0%`, end color: `#000000`, end position: `100%` |
+| `box` | Orientation: `horizontal`, pack: `center`, align: `center` |
+| `css3-prefix` | Property, value, prefixes: `webkit` |
+| `double-borders` | Color one: `#3C3C3C`, color two: `#999999`, radius: `0` |
+| `font-face` | Family, WOFF2 file, WOFF file, TTF file, display: `swap`. Use it inside `@font-face` |
+| `triple-borders` | Color one: `#3C3C3C`, color two: `#999999`, color three: `#000000`, radius: `0` |
+
+### Deprecated
+
+These are no shorter than plain CSS. They still work, print a warning and will be removed in 2.0. Set `$silence-deprecations: true` to hide the warnings.
+
+| Mixin | Use instead |
+| --- | --- |
+| `animation` | `animation: name 1s;` |
+| `background-opacity` | `background: rgb(0 0 0 / 85%);` |
+| `background-size` | `background-size: 100% auto;` |
+| `border-radius` | `border-radius: 5px;` |
+| `border-radius-separate` | `border-radius: 1px 2px 3px 4px; (top left, top right, bottom right, bottom left)` |
+| `box-rgba` | `background-color: rgb(60 3 12 / 23%);` |
+| `box-shadow` | `box-shadow: 2px 2px 5px #000; or the smooth-shadow mixin` |
+| `box-sizing` | `box-sizing: border-box;` |
+| `columns` | `columns: 3; column-gap: 10px;` |
+| `flex` | `flex: 1;` |
+| `flip` | `scale: -1 1;` |
+| `keyframes` | `@keyframes name { ... }` |
+| `opacity` | `opacity: 0.5;` |
+| `resize` | `resize: both;` |
+| `rotate` | `rotate: 45deg;` |
+| `text-shadow` | `text-shadow: 2px 2px 5px #000;` |
+| `transform` | `transform: scale(2);` |
+| `transform-origin` | `transform-origin: left top;` |
+| `transform-style` | `transform-style: preserve-3d;` |
+| `transition` | `transition: color 0.2s;` |
+
+## Upgrading from 0.x
+
+Most calls work unchanged and compile to far less CSS. Some now print a [deprecation warning](#deprecated). Check these:
+
+- **Vendor prefixes and Internet Explorer filters are gone.** If you support very old browsers, run [Autoprefixer](https://github.com/postcss/autoprefixer) or stay on 0.x.
+- **Dart Sass is required.** Ruby Sass and LibSass no longer work.
+- **`css3-mixins.sass` is removed.** Indented Sass files can load `css3-mixins.scss` directly.
+- **`box` and `flex` use modern flexbox.** The old keywords still work in `box`. `flex` now sets the `flex` property, so its parent must be a flex container.
+- **`font-face` has new arguments.** They are family, WOFF2, WOFF, TTF and display. EOT and SVG fonts are dropped.
+- **`outline-radius` is removed.** Outlines follow `border-radius` in current browsers.
+- **`rotate` and `box-rgba` lost their Internet Explorer arguments** (`$m11` to `$m22`, and `$color`).
+- **`css3-prefix` only adds `-webkit-` by default.** Pass a list for others: `css3-prefix('appearance', none, (webkit, moz))`.
+
+Fixed along the way: the standard gradient syntax, `rotate(45deg)`, the default `columns` gap, and `transition(color, 0.5s, ease-in)`, which used to compile to something that never animated.
+
+## Develop
+
+```sh
+npm install
+npm test
+npm run test:browsers # Chrome, Firefox and Safari; first run: npx playwright install
+npm run build # rebuilds the demo page and the agent reference
+```
+
+See [AGENTS.md](AGENTS.md) for how the repository works and how to release, and [CHANGELOG.md](CHANGELOG.md) for what changed.
+
+## License
+
+[MIT](LICENSE). Created by [Matthieu Aussaguel](http://www.mynameismatthieu.com).
+
+The demo page uses [Bricolage Grotesque](docs/bricolage-LICENSE.txt), under the SIL Open Font License.

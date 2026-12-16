@@ -1,0 +1,41 @@
+{
+  "name": "sass-css-mixins",
+  "version": "1.0.0",
+  "description": "Sass mixins for fluid type, smooth shadows, vivid gradients, container queries, accessible motion and more",
+  "keywords": [
+    "sass",
+    "scss",
+    "mixins",
+    "css3"
+  ],
+  "license": "MIT",
+  "author": "Matthieu Aussaguel",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dellacmatt/sass-css-mixins.git"
+  },
+  "sass": "css3-mixins.scss",
+  "exports": {
+    ".": {
+      "sass": "./css3-mixins.scss"
+    },
+    "./css3-mixins.scss": "./css3-mixins.scss"
+  },
+  "files": [
+    "css3-mixins.scss",
+    "docs/llms.txt"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "build": "node demo/build.js",
+    "test:browsers": "playwright test",
+    "version": "npm run build && git add docs skills"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@mdn/browser-compat-data": "^8.1.13",
+    "@playwright/test": "^1.66.0",
+    "sass": "^1.108.0"
+  },
+  "homepage": "https://dellacmatt.github.io/sass-css-mixins/"
+}

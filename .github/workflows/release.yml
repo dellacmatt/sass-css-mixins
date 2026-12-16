@@ -1,0 +1,42 @@
+# Publishes to npm and creates a GitHub release when a version tag is pushed.
+# See "Releasing" in AGENTS.md.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  test:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/test.yml
+
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # creates the GitHub release
+      id-token: write # signs in to npm without a stored token
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Check the tag and read the changelog
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          test "$version" = "$(node -p "require('./package.json').version")"
+          node scripts/release-notes.js "$version" > "$RUNNER_TEMP/notes.md"
+      - name: Publish to npm, unless this version is already there
+        run: |
+          package="sass-css-mixins@${GITHUB_REF_NAME#v}"
+          if npm view "$package" version > /dev/null 2>&1; then
+            echo "$package is already published"
+          else
+            npm publish --access public
+          fi
+      - run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"
+        env:
+          GH_TOKEN: ${{ github.token }}
