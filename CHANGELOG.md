@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.0 (2026-12-23)
+
+### Breaking
+
+- The mixins that 1.0 deprecated are gone: `background-size`, `background-opacity`, `border-radius`, `border-radius-separate`, `box-rgba`, `box-shadow`, `box-sizing`, `columns`, `flex`, `flip`, `opacity`, `resize`, `rotate`, `text-shadow`, `transform`, `transform-origin`, `transform-style`, `transition`, `keyframes`, `animation`. The README has the plain CSS for each
+
+Everything else works as it did in 1.1.
+
 ## 1.1.0 (2026-12-23)
 
 ### New

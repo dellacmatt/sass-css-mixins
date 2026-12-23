@@ -21,7 +21,7 @@
 // Project defaults, set once with @use ... with (...)
 // -----------------------------------------------------------------------------
 
-/// Corner radius of gradient-border and border-radius
+/// Corner radius of gradient-border
 /// @type Size
 $default-radius: 5px !default;
 
@@ -49,11 +49,11 @@ $default-end-color: #4361ee !default;
 /// @type Color
 $default-focus-color: currentColor !default;
 
-/// Duration of popover-transition and transition
+/// Duration of popover-transition and accordion-transition
 /// @type Time
 $default-duration: 0.2s !default;
 
-/// Set to true to hide the warnings from deprecated mixins
+/// Set to true to hide the warnings from deprecated mixins. There are none right now
 /// @type Boolean
 $silence-deprecations: false !default;
 
@@ -70,7 +70,7 @@ $-warned: ();
 @mixin -deprecate($name, $instead) {
   @if not $silence-deprecations and not list.index($-warned, $name) {
     $-warned: list.append($-warned, $name) !global;
-    @warn '#{$name} is deprecated and will be removed in 2.0. Use plain CSS instead: #{$instead}';
+    @warn '#{$name} is deprecated and will be removed in the next major version. Use plain CSS instead: #{$instead}';
   }
 }
 
@@ -216,62 +216,6 @@ $-warned: ();
 }
 
 
-/// Background Size
-/// @param {Size | String} $width [100%] - Width, or a keyword such as cover
-/// @param {Size} $height [$width] - Height, ignored when $width is a keyword
-/// @deprecated background-size: 100% auto;
-
-@mixin background-size($width: 100%, $height: $width) {
-  @include -deprecate('background-size', 'background-size: 100% auto;');
-
-  @if meta.type-of($width) == 'number' and $height != null {
-    background-size: #{$width $height};
-  } @else {
-    background-size: #{$width};
-  }
-}
-
-
-/// Background Color Opacity
-/// @param {Color} $color [#000] - Color
-/// @param {Number} $opacity [0.85] - Opacity
-/// @deprecated background: rgb(0 0 0 / 85%);
-
-@mixin background-opacity($color: #000, $opacity: 0.85) {
-  @include -deprecate('background-opacity', 'background: rgb(0 0 0 / 85%);');
-
-  background: -fade($color, $opacity);
-}
-
-
-/// Border Radius
-/// @param {Size} $radius [$default-radius] - Radius
-/// @deprecated border-radius: 5px;
-
-@mixin border-radius($radius: $default-radius) {
-  @include -deprecate('border-radius', 'border-radius: 5px;');
-
-  border-radius: #{$radius};
-}
-
-
-/// Border Radius Separate
-/// @param {Size} $topLeftRadius [5px] - Top Left
-/// @param {Size} $topRightRadius [5px] - Top Right
-/// @param {Size} $bottomLeftRadius [5px] - Bottom Left
-/// @param {Size} $bottomRightRadius [5px] - Bottom Right
-/// @deprecated border-radius: 1px 2px 3px 4px; (top left, top right, bottom right, bottom left)
-
-@mixin border-radius-separate($topLeftRadius: 5px, $topRightRadius: 5px, $bottomLeftRadius: 5px, $bottomRightRadius: 5px) {
-  @include -deprecate('border-radius-separate', 'border-radius: 1px 2px 3px 4px; (top left, top right, bottom right, bottom left)');
-
-  border-top-left-radius: $topLeftRadius;
-  border-top-right-radius: $topRightRadius;
-  border-bottom-right-radius: $bottomRightRadius;
-  border-bottom-left-radius: $bottomLeftRadius;
-}
-
-
 /// Box - a flex container.
 /// Accepts the 2009 flexbox keywords (horizontal, vertical, start, end, justify)
 /// as well as any modern flex-direction, justify-content or align-items value.
@@ -290,63 +234,6 @@ $-warned: ();
 }
 
 
-/// Box RGBA
-/// @param {Number} $r [60] - Red
-/// @param {Number} $g [3] - Green
-/// @param {Number} $b [12] - Blue
-/// @param {Number} $opacity [0.23] - Opacity
-/// @deprecated background-color: rgb(60 3 12 / 23%);
-
-@mixin box-rgba($r: 60, $g: 3, $b: 12, $opacity: 0.23) {
-  @include -deprecate('box-rgba', 'background-color: rgb(60 3 12 / 23%);');
-
-  background-color: rgba($r, $g, $b, $opacity);
-}
-
-
-/// Box Shadow
-/// @param {Size} $x [2px] - X
-/// @param {Size} $y [2px] - Y
-/// @param {Size} $blur [5px] - Blur
-/// @param {Color} $color [rgba(0, 0, 0, 0.4)] - Color
-/// @param {String} $inset [""] - Pass inset for an inner shadow
-/// @deprecated box-shadow: 2px 2px 5px #000; or the smooth-shadow mixin
-
-@mixin box-shadow($x: 2px, $y: 2px, $blur: 5px, $color: rgba(0, 0, 0, 0.4), $inset: '') {
-  @include -deprecate('box-shadow', 'box-shadow: 2px 2px 5px #000; or the smooth-shadow mixin');
-
-  @if $inset != '' {
-    box-shadow: #{$inset $x $y $blur $color};
-  } @else {
-    box-shadow: #{$x $y $blur $color};
-  }
-}
-
-
-/// Box Sizing
-/// @param {String} $type [border-box] - Type
-/// @deprecated box-sizing: border-box;
-
-@mixin box-sizing($type: border-box) {
-  @include -deprecate('box-sizing', 'box-sizing: border-box;');
-
-  box-sizing: #{$type};
-}
-
-
-/// Columns
-/// @param {Number} $count [3] - Count
-/// @param {Size} $gap [10px] - Gap, unitless numbers are treated as px
-/// @deprecated columns: 3; column-gap: 10px;
-
-@mixin columns($count: 3, $gap: 10px) {
-  @include -deprecate('columns', 'columns: 3; column-gap: 10px;');
-
-  column-count: #{$count};
-  column-gap: #{-with-unit($gap, 1px)};
-}
-
-
 /// Double Borders
 /// @param {Color} $colorOne [#3C3C3C] - Color One
 /// @param {Color} $colorTwo [#999999] - Color Two
@@ -356,28 +243,6 @@ $-warned: ();
   border: 1px solid $colorOne;
   box-shadow: 0 0 0 1px $colorTwo;
   border-radius: $radius;
-}
-
-
-/// Flex - sizing of a flex item
-/// @param {*} $value [1] - Any value of the flex property
-/// @deprecated flex: 1;
-
-@mixin flex($value: 1) {
-  @include -deprecate('flex', 'flex: 1;');
-
-  flex: #{$value};
-}
-
-
-/// Flip
-/// @param {Number} $scaleX [-1] - ScaleX
-/// @deprecated scale: -1 1;
-
-@mixin flip($scaleX: -1) {
-  @include -deprecate('flip', 'scale: -1 1;');
-
-  transform: scaleX($scaleX);
 }
 
 
@@ -416,120 +281,6 @@ $-warned: ();
 }
 
 
-/// Opacity
-/// @param {Number} $opacity [0.5] - Opacity
-/// @deprecated opacity: 0.5;
-
-@mixin opacity($opacity: 0.5) {
-  @include -deprecate('opacity', 'opacity: 0.5;');
-
-  opacity: #{$opacity};
-}
-
-
-/// Resize - only applies to elements whose overflow is not visible
-/// @param {String} $direction [both] - Direction
-/// @deprecated resize: both;
-
-@mixin resize($direction: both) {
-  @include -deprecate('resize', 'resize: both;');
-
-  resize: #{$direction};
-}
-
-
-/// Rotate
-/// @param {Number} $deg [0] - Angle, unitless numbers are treated as deg
-/// @deprecated rotate: 45deg;
-
-@mixin rotate($deg: 0) {
-  @include -deprecate('rotate', 'rotate: 45deg;');
-
-  transform: rotate(#{-with-unit($deg, 1deg)});
-}
-
-
-/// Text Shadow
-/// @param {Size} $x [2px] - X
-/// @param {Size} $y [2px] - Y
-/// @param {Size} $blur [5px] - Blur
-/// @param {Color} $color [rgba(0, 0, 0, 0.4)] - Color
-/// @deprecated text-shadow: 2px 2px 5px #000;
-
-@mixin text-shadow($x: 2px, $y: 2px, $blur: 5px, $color: rgba(0, 0, 0, 0.4)) {
-  @include -deprecate('text-shadow', 'text-shadow: 2px 2px 5px #000;');
-
-  text-shadow: $x $y $blur $color;
-}
-
-
-/// Transform
-/// @param {List} $params - Params
-/// @deprecated transform: scale(2);
-
-@mixin transform($params) {
-  @include -deprecate('transform', 'transform: scale(2);');
-
-  transform: #{$params};
-}
-
-
-/// Transform-Origin
-/// @param {List} $params - Params
-/// @deprecated transform-origin: left top;
-
-@mixin transform-origin($params) {
-  @include -deprecate('transform-origin', 'transform-origin: left top;');
-
-  transform-origin: #{$params};
-}
-
-
-/// Transform-Style
-/// @param {String} $style [preserve-3d] - Style
-/// @deprecated transform-style: preserve-3d;
-
-@mixin transform-style($style: preserve-3d) {
-  @include -deprecate('transform-style', 'transform-style: preserve-3d;');
-
-  transform-style: #{$style};
-}
-
-
-/// Whether a value is a duration: a number, calc() or a CSS variable
-/// @access private
-
-@function -is-duration($value) {
-  @if meta.type-of($value) == 'string' {
-    @return string.index($value, 'var(') == 1 or string.index($value, 'calc(') == 1;
-  }
-
-  @return meta.type-of($value) == 'number' or meta.type-of($value) == 'calculation';
-}
-
-
-/// Transition
-/// @param {ArgList} $properties [all 0.2s ease-in-out] - One or more transitions,
-///   or the parts of a single transition as separate arguments
-/// @example scss
-///   @include transition(color 0.5s ease-in, opacity 1s); // two transitions
-///   @include transition(color, 0.5s, ease-in);           // one transition
-/// @deprecated transition: color 0.2s;
-
-@mixin transition($properties...) {
-  @include -deprecate('transition', 'transition: color 0.2s;');
-
-  @if list.length($properties) == 0 {
-    transition: all $default-duration ease-in-out;
-  } @else if list.length($properties) > 1 and -is-duration(list.nth($properties, 2)) and meta.type-of(list.nth($properties, 1)) != 'list' {
-    // A lone duration is never a transition of its own, so these are the parts of one.
-    transition: #{list.join($properties, (), $separator: space)};
-  } @else {
-    transition: #{$properties};
-  }
-}
-
-
 /// Triple Borders
 /// @param {Color} $colorOne [#3C3C3C] - Color One
 /// @param {Color} $colorTwo [#999999] - Color Two
@@ -540,32 +291,6 @@ $-warned: ();
   border: 1px solid $colorOne;
   box-shadow: 0 0 0 1px $colorTwo, 0 0 0 2px $colorThree;
   border-radius: $radius;
-}
-
-
-/// Keyframes
-/// @param {String} $animation-name - Animation name
-/// @content Animation css
-/// @deprecated @keyframes name { ... }
-
-@mixin keyframes($animation-name) {
-  @include -deprecate('keyframes', '@keyframes name { ... }');
-
-  @keyframes #{$animation-name} {
-    @content;
-  }
-}
-
-
-/// Animation
-/// @param {List} $str - Any value of the animation property
-/// @link https://developer.mozilla.org/docs/Web/CSS/animation
-/// @deprecated animation: name 1s;
-
-@mixin animation($str) {
-  @include -deprecate('animation', 'animation: name 1s;');
-
-  animation: #{$str};
 }
 
 

@@ -855,10 +855,6 @@ section:nth-of-type(7) {
   background: #fff;
 }
 
-.dotted {
-  background: radial-gradient(circle, #b81d55 30%, #fff 32%);
-}
-
 .big-text {
   font-size: 64px;
   line-height: 1.1;
@@ -873,19 +869,6 @@ section:nth-of-type(7) {
   padding: 14px;
   background: #fff;
   border-radius: 12px;
-}
-
-.row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.stack {
-  display: grid;
-  gap: 12px;
-  align-content: center;
-  max-width: 240px;
 }
 
 .chip {
@@ -903,44 +886,8 @@ section:nth-of-type(7) {
   background: #b81d55;
 }
 
-.bar {
-  width: 100%;
-  padding: 8px 16px;
-  background: #b81d55;
-  color: #fff;
-  font-style: normal;
-  font-size: 14px;
-}
-
-.content-box {
-  box-sizing: content-box;
-  background: #16213a;
-}
-
 .copy {
   font-size: 14px;
-}
-
-.scroll {
-  overflow: auto;
-  max-width: 100%;
-}
-
-.ghost {
-  outline: 2px dashed var(--quiet);
-}
-
-.lifted {
-  width: 80px;
-  height: 56px;
-  background: #ffb703;
-  transform: translateZ(60px);
-}
-
-.ball {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
 }
 
 .push {
@@ -1683,91 +1630,4 @@ footer a {
 .demo-css3-prefix {
   -webkit-user-select: none;
   user-select: none;
-}
-
-.demo-background-size {
-  background-size: 24px 24px;
-}
-
-.demo-background-opacity {
-  background: rgba(22, 33, 58, 0.7);
-}
-
-.demo-box-rgba {
-  background-color: rgba(184, 29, 85, 0.7);
-}
-
-.demo-border-radius {
-  border-radius: 24px;
-}
-
-.demo-border-radius-separate {
-  border-top-left-radius: 48px;
-  border-top-right-radius: 0px;
-  border-bottom-right-radius: 48px;
-  border-bottom-left-radius: 0px;
-}
-
-.demo-box-shadow {
-  box-shadow: 0px 12px 24px #8d97ad;
-}
-
-.demo-text-shadow {
-  text-shadow: 3px 3px 0px #ffb703;
-}
-
-.demo-flex {
-  flex: 1;
-}
-
-.demo-columns {
-  column-count: 2;
-  column-gap: 24px;
-}
-
-.demo-box-sizing {
-  box-sizing: border-box;
-}
-
-.demo-resize {
-  resize: both;
-}
-
-.demo-rotate {
-  transform: rotate(12deg);
-}
-
-.demo-flip {
-  transform: scaleX(-1);
-}
-
-.demo-transform {
-  transform: skewX(-12deg) scale(0.9);
-}
-
-.demo-transform-origin {
-  transform-origin: left bottom;
-  transform: rotate(-12deg);
-}
-
-.demo-transform-style {
-  transform-style: preserve-3d;
-  transform: rotateX(-20deg) rotateY(35deg);
-}
-
-.demo-transition {
-  transition: background-color 0.4s ease, transform 0.4s ease;
-}
-
-@keyframes bob {
-  to {
-    transform: translateY(-24px);
-  }
-}
-.demo-keyframes {
-  animation: bob 0.8s ease-in-out infinite alternate;
-}
-
-.demo-opacity {
-  opacity: 0.5;
 }

@@ -1,7 +1,6 @@
 // Page styles. build.js appends the specimen styles after these.
-// The deprecated mixins are only used by their own examples.
 // Sass 1 and 2 print slashes differently, so write font and grid lines without them.
-@use 'css3-mixins' as * with ($silence-deprecations: true);
+@use 'css3-mixins' as *;
 
 $ink: #16213a;
 $raspberry: #b81d55;
@@ -304,21 +303,12 @@ section:nth-of-type(7) { --tint: #ffc6d8; }
 // Specimen building blocks
 .tile { width: 180px; height: 124px; border-radius: 14px; display: grid; place-items: center; background: $raspberry; color: #fff; font-weight: 700; }
 .plain { background: #fff; }
-.dotted { background: radial-gradient(circle, $raspberry 30%, #fff 32%); }
 .big-text { font-size: 64px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
 .frame { width: 100%; max-width: 360px; min-height: 120px; padding: 14px; background: #fff; border-radius: 12px; }
-.row { display: flex; align-items: center; gap: 12px; }
-.stack { display: grid; gap: 12px; align-content: center; max-width: 240px; }
 .chip { width: 48px; height: 48px; background: $ink; border-radius: 8px; }
 .tall { height: 80px; }
 .wide { background: $raspberry; }
-.bar { width: 100%; padding: 8px 16px; background: $raspberry; color: #fff; font-style: normal; font-size: 14px; }
-.content-box { box-sizing: content-box; background: $ink; }
 .copy { font-size: 14px; }
-.scroll { overflow: auto; max-width: 100%; }
-.ghost { outline: 2px dashed var(--quiet); }
-.lifted { width: 80px; height: 56px; background: $amber; transform: translateZ(60px); }
-.ball { width: 72px; height: 72px; border-radius: 50%; }
 .push {
   min-height: 52px;
   padding: 0 28px;

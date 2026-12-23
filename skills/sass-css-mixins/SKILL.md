@@ -8,10 +8,10 @@ description: Write styles with the sass-css-mixins library (css3-mixins.scss). U
 If the project does not use Sass, take the compiled CSS from [reference.md](reference.md) and adapt it. Otherwise:
 
 1. Find how the project loads the library. Look for `sass-css-mixins` in `package.json` and for a `css3-mixins.scss` file. Follow the loading style already in use.
-2. If the project still has version 0.x, which has no `auto-grid` mixin in `css3-mixins.scss`, the reference does not apply. Tell the user instead of upgrading unasked, because 1.0 has breaking changes.
+2. If the project still has version 0.x, which has no `auto-grid` mixin in `css3-mixins.scss`, the reference does not apply. Tell the user instead of upgrading unasked, because 1.0 and 2.0 have breaking changes.
 3. Read [reference.md](reference.md) before writing any include. It has the setup, the rules, and every signature with its exact output. Search it for `### name` to jump to one mixin.
 4. Check for project defaults: a `@use ... with (...)` that sets `$default-radius` and others. Leave those arguments out so the defaults apply.
-5. Do not add deprecated mixins. The reference gives the plain CSS for each.
+5. Check the installed version. 2.0 removed shorthands such as `opacity`, `border-radius` and `transition`. Never add those: write plain CSS, also in 1.x projects where they still work.
 6. Compile the Sass afterwards and check there are no errors or warnings.
 
 ## Picking a mixin

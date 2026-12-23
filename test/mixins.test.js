@@ -37,45 +37,11 @@ const cases = [
   ['background-horizontal', 'background-color: #3C3C3C; background-image: linear-gradient(to right, #3C3C3C, #999999);'],
   ['background-horizontal-inverse', 'background-color: #999999; background-image: linear-gradient(to left, #999999, #3C3C3C);'],
   ['background-radial', 'background: radial-gradient(ellipse at center, #FFFFFF 0%, #000000 100%);'],
-  ['background-size', 'background-size: 100% 100%;'],
-  ['background-size(50%, auto)', 'background-size: 50% auto;'],
-  ['background-size(cover)', 'background-size: cover;'],
-  ['background-opacity', 'background: rgba(0, 0, 0, 0.85);'],
-  ['border-radius', 'border-radius: 5px;'],
-  ['border-radius("3px 4px")', 'border-radius: 3px 4px;'],
-  ['border-radius-separate(1px, 2px, 3px, 4px)', 'border-top-left-radius: 1px; border-top-right-radius: 2px; border-bottom-right-radius: 4px; border-bottom-left-radius: 3px;'],
   ['box', 'display: flex; flex-direction: row; justify-content: center; align-items: center;'],
   ['box(vertical, justify, end)', 'display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end;'],
   ['box(row-reverse, space-around, stretch)', 'display: flex; flex-direction: row-reverse; justify-content: space-around; align-items: stretch;'],
-  ['box-rgba', 'background-color: rgba(60, 3, 12, 0.23);'],
-  ['box-shadow', 'box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.4);'],
-  ['box-shadow(1px, 1px, 2px, red, inset)', 'box-shadow: inset 1px 1px 2px red;'],
-  ['box-sizing', 'box-sizing: border-box;'],
-  ['columns', 'column-count: 3; column-gap: 10px;'],
-  ['columns(2, 20)', 'column-count: 2; column-gap: 20px;'],
-  ['columns(2, 1em)', 'column-count: 2; column-gap: 1em;'],
   ['double-borders', 'border: 1px solid #3C3C3C; box-shadow: 0 0 0 1px #999999; border-radius: 0;'],
-  ['flex', 'flex: 1;'],
-  ['flex(0 1 auto)', 'flex: 0 1 auto;'],
-  ['flip', 'transform: scaleX(-1);'],
-  ['opacity', 'opacity: 0.5;'],
-  ['resize', 'resize: both;'],
-  ['rotate', 'transform: rotate(0deg);'],
-  ['rotate(45)', 'transform: rotate(45deg);'],
-  ['rotate(0.5turn)', 'transform: rotate(0.5turn);'],
-  ['rotate(var(--angle))', 'transform: rotate(var(--angle));'],
-  ['text-shadow', 'text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.4);'],
-  ['transform(scale(2) rotate(5deg))', 'transform: scale(2) rotate(5deg);'],
-  ['transform-origin(left top)', 'transform-origin: left top;'],
-  ['transform-style', 'transform-style: preserve-3d;'],
-  ['transition', 'transition: all 0.2s ease-in-out;'],
-  ['transition(color 0.5s ease-in)', 'transition: color 0.5s ease-in;'],
-  ['transition(color 0.5s ease-in, opacity 1s)', 'transition: color 0.5s ease-in, opacity 1s;'],
-  ['transition(color, 0.5s, ease-in)', 'transition: color 0.5s ease-in;'],
-  ['transition("color 1s, opacity 2s")', 'transition: color 1s, opacity 2s;'],
   ['triple-borders', 'border: 1px solid #3C3C3C; box-shadow: 0 0 0 1px #999999, 0 0 0 2px #000000; border-radius: 0;'],
-  ['animation(fade 1s infinite)', 'animation: fade 1s infinite;'],
-  ['animation("fade 1s, spin 2s")', 'animation: fade 1s, spin 2s;'],
   ['auto-grid', 'display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 1rem;'],
   ['wrapper', 'width: min(75rem, 100% - 2 * 1rem); margin-inline: auto;'],
   ['full-bleed', 'width: 100vw; margin-inline: calc(50% - 50vw);'],
@@ -91,7 +57,6 @@ const cases = [
   ['smooth-shadow(40px, 0.25, oklch(60% 0.1 20), 1)', 'box-shadow: 0 40px 80px oklch(60% 0.1 20deg / 0.25);'],
   // Percentages, zeros, transparent colors and quoted directions
   ['glass($opacity: 60%)', 'background-color: rgba(255, 255, 255, 0.6); border: 1px solid rgba(255, 255, 255, 0.3); -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5);'],
-  ['background-opacity(#000, 50%)', 'background: rgba(0, 0, 0, 0.5);'],
   ['smooth-shadow(40px, 25%, #000, 1)', 'box-shadow: 0 40px 80px rgba(0, 0, 0, 0.25);'],
   ['smooth-shadow(40px, 0.5, rgba(0, 0, 0, 0.2), 1)', 'box-shadow: 0 40px 80px rgba(0, 0, 0, 0.1);'],
   ['smooth-shadow(40, 0.5, #000, 1)', 'box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);'],
@@ -99,9 +64,6 @@ const cases = [
   ['auto-grid(0, 0)', 'display: grid; grid-template-columns: repeat(auto-fit, minmax(min(0px, 100%), 1fr)); gap: 0;'],
   ['fluid-type(0, 24px)', 'font-size: clamp(0rem, -0.5rem + 2.5vw, 1.5rem);'],
   ['vivid-gradient(red, blue, "to left")', 'background-color: red; background-image: linear-gradient(to left, red, blue); background-image: linear-gradient(to left in oklch, red, blue);'],
-  ['transition(color, var(--d), ease)', 'transition: color var(--d) ease;'],
-  ['transition(color var(--d), opacity 1s)', 'transition: color var(--d), opacity 1s;'],
-  ['transition(color 1s, var(--more))', 'transition: color 1s, var(--more);'],
   ['line-clamp(2)', 'display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;'],
   ['query-container', 'container-type: inline-size;'],
   ['query-container(card)', 'container-type: inline-size; container-name: card;'],
@@ -177,13 +139,6 @@ for (const [call, expected] of cases) {
   test(call, () => assert.equal(include(call), `a { ${expected} }`));
 }
 
-test('keyframes', () => {
-  assert.equal(
-    compile(silenced + "@include keyframes(fade) { from { opacity: 0; } }"),
-    '@keyframes fade { from { opacity: 0; } }',
-  );
-});
-
 test('font-face', () => {
   const face = (args) => compile(`@use 'css3-mixins' as *; @font-face { @include font-face(${args}); }`);
   assert.equal(
@@ -212,14 +167,19 @@ test('project defaults', () => {
   );
 });
 
-test('deprecated mixins warn once each and say what to use', () => {
-  const warnings = [];
-  sass.compileString("@use 'css3-mixins' as *; a { @include opacity; @include opacity(1); @include flip; @include full-bleed; }", {
-    loadPaths: [root],
-    logger: { warn: (message) => warnings.push(message) },
-  });
-  assert.equal(warnings.length, 2);
-  assert.match(warnings[0], /^opacity is deprecated .* opacity: 0\.5;/);
+test('deprecated mixins warn once each, unless silenced', () => {
+  // No mixin is deprecated right now, so this uses the helper itself, which only @import can reach.
+  const warn = (settings) => {
+    const warnings = [];
+    sass.compileString(`${settings} @import 'css3-mixins'; @include -deprecate('old', 'new: 1;'); @include -deprecate('old', 'new: 1;');`, {
+      loadPaths: [root],
+      silenceDeprecations: ['import'],
+      logger: { warn: (message) => warnings.push(message) },
+    });
+    return warnings;
+  };
+  assert.deepEqual(warn(''), ['old is deprecated and will be removed in the next major version. Use plain CSS instead: new: 1;']);
+  assert.deepEqual(warn('$silence-deprecations: true;'), []);
 });
 
 test('every deprecated mixin is documented as deprecated and the other way around', () => {

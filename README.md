@@ -4,7 +4,7 @@ Sass mixins for the CSS that is hard to remember: fluid type, smooth shadows, vi
 
 No Sass? **[The demo page](https://dellacmatt.github.io/sass-css-mixins/)** has every one as plain CSS to copy, with sliders, browser support and an explanation of how it works.
 
-Formerly `sass-css3-mixins`. Upgrading from 0.x? See [what changed in 1.0](#upgrading-from-0x).
+Formerly `sass-css3-mixins`. Upgrading? See what changed [in 2.0](#upgrading-from-1x) and [in 1.0](#upgrading-from-0x).
 
 ## Install
 
@@ -112,47 +112,44 @@ The `fluid` function gives you the same scaling as `fluid-type` for any property
 | `font-face` | Family, WOFF2 file, WOFF file, TTF file, display: `swap`. Use it inside `@font-face` |
 | `triple-borders` | Color one: `#3C3C3C`, color two: `#999999`, color three: `#000000`, radius: `0` |
 
-### Deprecated
+## Upgrading from 1.x
 
-These are no shorter than plain CSS. They still work, print a warning and will be removed in 2.0. Set `$silence-deprecations: true` to hide the warnings.
+Version 2.0 removes the mixins that 1.0 deprecated, because plain CSS is just as short. Everything else works unchanged. If your project compiles without deprecation warnings from this library, there is nothing to do. Did you set `$silence-deprecations`? Turn it off in 1.x first to see what you still use.
 
-| Mixin | Use instead |
+| Removed | Use instead |
 | --- | --- |
-| `animation` | `animation: name 1s;` |
-| `background-opacity` | `background: rgb(0 0 0 / 85%);` |
-| `background-size` | `background-size: 100% auto;` |
-| `border-radius` | `border-radius: 5px;` |
-| `border-radius-separate` | `border-radius: 1px 2px 3px 4px; (top left, top right, bottom right, bottom left)` |
-| `box-rgba` | `background-color: rgb(60 3 12 / 23%);` |
-| `box-shadow` | `box-shadow: 2px 2px 5px #000; or the smooth-shadow mixin` |
-| `box-sizing` | `box-sizing: border-box;` |
-| `columns` | `columns: 3; column-gap: 10px;` |
-| `flex` | `flex: 1;` |
-| `flip` | `scale: -1 1;` |
-| `keyframes` | `@keyframes name { ... }` |
-| `opacity` | `opacity: 0.5;` |
-| `resize` | `resize: both;` |
-| `rotate` | `rotate: 45deg;` |
-| `text-shadow` | `text-shadow: 2px 2px 5px #000;` |
-| `transform` | `transform: scale(2);` |
-| `transform-origin` | `transform-origin: left top;` |
-| `transform-style` | `transform-style: preserve-3d;` |
-| `transition` | `transition: color 0.2s;` |
+| `@include background-size` | `background-size: 100% auto;` |
+| `@include background-opacity` | `background: rgb(0 0 0 / 85%);` |
+| `@include border-radius` | `border-radius: 5px;` |
+| `@include border-radius-separate` | `border-radius: 1px 2px 3px 4px;` in the order top left, top right, bottom right, bottom left |
+| `@include box-rgba` | `background-color: rgb(60 3 12 / 23%);` |
+| `@include box-shadow` | `box-shadow: 2px 2px 5px #000;` or the `smooth-shadow` mixin |
+| `@include box-sizing` | `box-sizing: border-box;` |
+| `@include columns` | `columns: 3; column-gap: 10px;` |
+| `@include flex` | `flex: 1;` |
+| `@include flip` | `transform: scaleX(-1);` |
+| `@include opacity` | `opacity: 0.5;` |
+| `@include resize` | `resize: both;` |
+| `@include rotate` | `transform: rotate(45deg);` |
+| `@include text-shadow` | `text-shadow: 2px 2px 5px #000;` |
+| `@include transform` | `transform: scale(2);` |
+| `@include transform-origin` | `transform-origin: left top;` |
+| `@include transform-style` | `transform-style: preserve-3d;` |
+| `@include transition` | `transition: color 0.2s;` |
+| `@include keyframes` | `@keyframes name { ... }` |
+| `@include animation` | `animation: name 1s;` |
 
 ## Upgrading from 0.x
 
-Most calls work unchanged and compile to far less CSS. Some now print a [deprecation warning](#deprecated). Check these:
+Replace the [mixins removed in 2.0](#upgrading-from-1x) first. Most other calls work unchanged and compile to far less CSS. Check these:
 
 - **Vendor prefixes and Internet Explorer filters are gone.** If you support very old browsers, run [Autoprefixer](https://github.com/postcss/autoprefixer) or stay on 0.x.
 - **Dart Sass is required.** Ruby Sass and LibSass no longer work.
 - **`css3-mixins.sass` is removed.** Indented Sass files can load `css3-mixins.scss` directly.
-- **`box` and `flex` use modern flexbox.** The old keywords still work in `box`. `flex` now sets the `flex` property, so its parent must be a flex container.
+- **`box` uses modern flexbox.** The old keywords still work.
 - **`font-face` has new arguments.** They are family, WOFF2, WOFF, TTF and display. EOT and SVG fonts are dropped.
 - **`outline-radius` is removed.** Outlines follow `border-radius` in current browsers.
-- **`rotate` and `box-rgba` lost their Internet Explorer arguments** (`$m11` to `$m22`, and `$color`).
 - **`css3-prefix` only adds `-webkit-` by default.** Pass a list for others: `css3-prefix('appearance', none, (webkit, moz))`.
-
-Fixed along the way: the standard gradient syntax, `rotate(45deg)`, the default `columns` gap, and `transition(color, 0.5s, ease-in)`, which used to compile to something that never animated.
 
 ## Develop
 

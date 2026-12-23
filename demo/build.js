@@ -134,9 +134,9 @@ const navGroup = ({ title, items }) =>
     .map(({ names, note }) => `<a href="#${names[0]}" data-search="${searchText(...names, note)}">${names.join(' + ')}</a>`)
     .join('')}</div>`;
 
-// The deprecated group is always last, and only matters to people who use Sass.
-const recipes = groups.slice(0, -1);
-const deprecated = { ...groups.at(-1), title: 'Deprecated mixins' };
+// The deprecated group, if there is one, comes last and only matters to people who use Sass.
+const recipes = groups.filter(({ title }) => title !== 'Deprecated');
+const deprecated = groups.filter(({ title }) => title === 'Deprecated').map((group) => ({ ...group, title: 'Deprecated mixins' }));
 
 function renderCss() {
   return compile(
@@ -197,7 +197,7 @@ const renderHtml = () => `<!doctype html>
 ${recipes.map(navGroup).join('\n')}
         <div data-intro><strong>Put together</strong><a href="#components">Components</a></div>
         <div data-intro><strong>Use it</strong><a href="#install">Sass</a><a href="#defaults">Project defaults</a><a href="#agents">AI agents</a></div>
-${navGroup(deprecated)}
+${deprecated.map(navGroup).join('')}
       </div>
     </nav>
 
@@ -224,7 +224,7 @@ ${recipes.map((group) => section(group)).join('\n')}
         <p>Agents can use the recipes as plain CSS or as mixins. Give yours the skill, or point it at <a href="llms.txt">llms.txt</a>. Both hold every recipe with its exact CSS, arguments and browser support.</p>
         ${snippet('skill install command', 'npx skills add dellacmatt/sass-css-mixins')}
       </section>
-${section(deprecated, 'old')}
+${deprecated.map((group) => section(group, 'old')).join('')}
 
       <p id="no-results" hidden>No recipe matches that. Try a word such as shadow, grid or focus.</p>
     </main>

@@ -64,22 +64,10 @@
     'background-horizontal-inverse': gradient('to left'),
     'background-radial': (start, startPosition, end, endPosition) =>
       rule(`background: radial-gradient(ellipse at center, ${start} ${startPosition}, ${end} ${endPosition})`),
-    'background-size': (width, height) => rule(`background-size: ${width} ${height}`),
-    'background-opacity': (color, opacity) => rule(`background: ${rgba(color, Number(opacity))}`),
-    'border-radius': (radius) => rule(`border-radius: ${radius}`),
-    'border-radius-separate': (topLeft, topRight, bottomLeft, bottomRight) =>
-      rule(
-        `border-top-left-radius: ${topLeft}`,
-        `border-top-right-radius: ${topRight}`,
-        `border-bottom-right-radius: ${bottomRight}`,
-        `border-bottom-left-radius: ${bottomLeft}`,
-      ),
     'double-borders': (one, two, radius) =>
       rule(`border: 1px solid ${one}`, `box-shadow: 0 0 0 1px ${two}`, `border-radius: ${radius}`),
     'triple-borders': (one, two, three, radius) =>
       rule(`border: 1px solid ${one}`, `box-shadow: 0 0 0 1px ${two}, 0 0 0 2px ${three}`, `border-radius: ${radius}`),
-    'box-shadow': (x, y, blur, color) => rule(`box-shadow: ${x} ${y} ${blur} ${color}`),
-    'text-shadow': (x, y, blur, color) => rule(`text-shadow: ${x} ${y} ${blur} ${color}`),
     'line-clamp': (lines) =>
       rule('display: -webkit-box', '-webkit-box-orient: vertical', `-webkit-line-clamp: ${lines}`, 'overflow: hidden'),
     box: (orient, pack, align) => {
@@ -91,9 +79,6 @@
         `align-items: ${positions[align] ?? align}`,
       );
     },
-    columns: (count, gap) => rule(`column-count: ${count}`, `column-gap: ${gap}`),
-    rotate: (angle) => rule(`transform: rotate(${angle})`),
-    opacity: (opacity) => rule(`opacity: ${opacity}`),
   };
 
   const write = (name, values) => `.demo {\n  @include ${name}(${values.join(', ')});\n}`;

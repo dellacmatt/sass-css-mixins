@@ -25,12 +25,12 @@ Use Dart Sass 1.33 or later (\`pkg:\` URLs need 1.71). Ruby Sass and LibSass do 
 
 ## Rules
 
-- Include mixins inside a style rule. Exceptions: \`keyframes\` goes at the top level, and \`font-face\` goes inside \`@font-face\`.
-- \`keyframes\`, \`motion-safe\` and \`container-up\` take a block of styles: \`@include motion-safe { ... }\`.
+- Include mixins inside a style rule. The exception is \`font-face\`, which goes inside \`@font-face\`.
+- \`motion-safe\` and \`container-up\` take a block of styles: \`@include motion-safe { ... }\`.
 - Arguments are positional or named: \`@include smooth-shadow($opacity: 0.4)\`. Named arguments are safest for the long signatures.
 - Do not add vendor prefixes or fallbacks by hand. The mixins include the ones that are still needed.
 - Do not invent mixins. If it is not listed here, it does not exist; write plain CSS.
-- Never use the mixins under "Deprecated" in new code. They print a warning and disappear in 2.0. Write the plain CSS shown there instead.
+- Version 2.0 removed shorthands that are no shorter than plain CSS, such as \`opacity\`, \`border-radius\`, \`box-shadow\`, \`transition\` and \`keyframes\`. Write the plain CSS instead.
 - Every color argument takes a Sass color or a CSS variable such as \`var(--brand)\`. With a variable, \`glass\` and \`smooth-shadow\` use \`color-mix()\`, which needs Chrome 111, Firefox 113 or Safari 16.2.
 - \`fluid\` and \`fluid-type\` only accept px and rem. The output is in rem.
 - \`light-dark\` needs \`color-scheme: light dark\` on \`:root\`. It also works for custom properties: \`@include light-dark(--text, #000, #fff)\`.
