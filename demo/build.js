@@ -210,7 +210,7 @@ ${recipes.map((group) => section(group)).join('\n')}
 
       <section class="install" id="install" data-intro>
         <h2>Use it with Sass</h2>
-        <p>The library has every recipe as a mixin, in one file. Install it from npm, or copy <a href="${repo}/blob/master/css3-mixins.scss">css3-mixins.scss</a> into your project. You need Dart Sass 1.71 or later for <code>pkg:</code> URLs.</p>
+        <p>The library has every recipe as a mixin, in one file. Install it from npm, or copy <a href="${repo}/blob/main/css3-mixins.scss">css3-mixins.scss</a> into your project. You need Dart Sass 1.71 or later for <code>pkg:</code> URLs.</p>
         ${snippet('install command', 'npm install sass-css-mixins')}
         ${snippet('usage', highlight(usage))}
 
@@ -230,7 +230,7 @@ ${deprecated.map((group) => section(group, 'old')).join('')}
     </main>
   </div>
 
-  <footer><div>Version ${version}. Created by <a href="https://dellac.io">Matt Dellac</a>. <a href="${repo}/blob/master/LICENSE">MIT License</a>. Browser data from <a href="https://github.com/mdn/browser-compat-data">MDN</a>.</div></footer>
+  <footer><div>Version ${version}. Created by <a href="https://dellac.io">Matt Dellac</a>. <a href="${repo}/blob/main/LICENSE">MIT License</a>. Browser data from <a href="https://github.com/mdn/browser-compat-data">MDN</a>.</div></footer>
   <p id="status" role="status"></p>
   <script src="demo.js"></script>
 </body>
