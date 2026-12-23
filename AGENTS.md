@@ -49,4 +49,4 @@ Only release when the maintainer asks for it.
 2. Run `npm version <version>`. It also rebuilds the demo page, commits everything and creates the tag.
 3. Push the commit and the tag. The Release workflow tests, publishes to npm and creates the GitHub release. Creating the release with a new tag on GitHub's releases page works too.
 
-The workflow signs in through npm trusted publishing. That needs a one time setup on npmjs.com, in the package settings: repository `dellacmatt/sass-css-mixins`, workflow `release.yml`. Until that is done, run `npm publish --access public` by hand before pushing the tag. The workflow skips versions that are already on npm.
+The workflow signs in through npm trusted publishing. That needs a one time setup on npmjs.com, in the package settings: repository `dellacmatt/sass-css-mixins`, workflow `release.yml`, with `npm publish` as an allowed action. Until that is done, run `npm publish --access public` by hand before pushing the tag. The workflow skips versions that are already on npm.

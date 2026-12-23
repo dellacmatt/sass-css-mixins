@@ -91,6 +91,9 @@ Or point it at [llms.txt](https://dellacmatt.github.io/sass-css-mixins/llms.txt)
 | `query-container` | Name: none |
 | `container-up` | Minimum width, name: none. Takes a block of styles |
 | `scroll-reveal` | Distance: `48px`, end: `cover 30%` |
+| `accordion-transition` | Duration: `$default-duration`. Use it on `<details>` |
+| `scroll-fade` | Size: `2rem`, axis: `vertical` or `horizontal` |
+| `line-clamp` | Lines: `3` |
 | `popover-transition` | Duration: `$default-duration`, transform while closed: `translateY(8px)` |
 
 The `fluid` function gives you the same scaling as `fluid-type` for any property: `padding: fluid(16px, 48px)`.

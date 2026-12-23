@@ -49,11 +49,11 @@
         <div data-group><strong>Fluid layout</strong><a href="#auto-grid" data-search="auto-grid as many equal columns as fit. drag the corner to make it narrower.">auto-grid</a><a href="#wrapper" data-search="wrapper centered content with a maximum width that never touches the sides.">wrapper</a><a href="#stack" data-search="stack even space between children, with none left over at the ends.">stack</a><a href="#full-bleed" data-search="full-bleed lets one element break out of a centered column. here the box clips it.">full-bleed</a><a href="#fluid-type" data-search="fluid-type grows smoothly with the window, no breakpoints. resize the window to see it.">fluid-type</a></div>
         <div data-group><strong>Color and light</strong><a href="#smooth-shadow" data-search="smooth-shadow layers of soft shadow, the way light really falls off.">smooth-shadow</a><a href="#vivid-gradient" data-search="vivid-gradient the plain gradient goes gray in the middle. this one does not.">vivid-gradient</a><a href="#gradient-text" data-search="gradient-text text filled with a gradient.">gradient-text</a><a href="#gradient-border" data-search="gradient-border a gradient border that keeps its rounded corners.">gradient-border</a><a href="#glass" data-search="glass frosted glass over whatever is behind it.">glass</a><a href="#light-dark" data-search="light-dark one line for both color schemes. set color-scheme: light dark on the root element.">light-dark</a></div>
         <div data-group><strong>Accessibility</strong><a href="#visually-hidden" data-search="visually-hidden screen readers hear &quot;close menu&quot;. everyone else sees the cross.">visually-hidden</a><a href="#focus-ring" data-search="focus-ring press tab to reach the button. clicking it shows no ring.">focus-ring</a><a href="#tap-target" data-search="tap-target a small control with a finger sized clickable area, outlined here.">tap-target</a><a href="#motion-safe" data-search="motion-safe only moves for people who have not asked for reduced motion.">motion-safe</a></div>
-        <div data-group><strong>Modern CSS</strong><a href="#query-container" data-search="query-container container-up the card reacts to its own width, not the window. drag the corner.">query-container + container-up</a><a href="#scroll-reveal" data-search="scroll-reveal scroll inside the box. no javascript involved.">scroll-reveal</a><a href="#popover-transition" data-search="popover-transition animates on the way in and on the way out.">popover-transition</a></div>
+        <div data-group><strong>Modern CSS</strong><a href="#query-container" data-search="query-container container-up the card reacts to its own width, not the window. drag the corner.">query-container + container-up</a><a href="#scroll-reveal" data-search="scroll-reveal scroll inside the box. no javascript involved.">scroll-reveal</a><a href="#accordion-transition" data-search="accordion-transition opens to its full height smoothly, without measuring it.">accordion-transition</a><a href="#scroll-fade" data-search="scroll-fade shows that there is more to scroll to. scroll the list to its end.">scroll-fade</a><a href="#popover-transition" data-search="popover-transition animates on the way in and on the way out.">popover-transition</a></div>
         <div data-group><strong>Backgrounds</strong><a href="#background-gradient" data-search="background-gradient top to bottom. the start color doubles as the fallback.">background-gradient</a><a href="#background-horizontal" data-search="background-horizontal left to right.">background-horizontal</a><a href="#background-horizontal-inverse" data-search="background-horizontal-inverse right to left.">background-horizontal-inverse</a><a href="#background-radial" data-search="background-radial center outwards, with a position for each color.">background-radial</a></div>
         <div data-group><strong>Borders and shadows</strong><a href="#double-borders" data-search="double-borders a border with a second ring around it.">double-borders</a><a href="#triple-borders" data-search="triple-borders and a third.">triple-borders</a></div>
         <div data-group><strong>Layout</strong><a href="#box" data-search="box a flex container: direction, main axis, cross axis.">box</a></div>
-        <div data-group><strong>Everything else</strong><a href="#font-face" data-search="font-face goes inside @font-face. this one loads the font you are reading.">font-face</a><a href="#css3-prefix" data-search="css3-prefix for the few properties that still need a prefix. try selecting the text.">css3-prefix</a></div>
+        <div data-group><strong>Everything else</strong><a href="#line-clamp" data-search="line-clamp cuts text after a number of lines.">line-clamp</a><a href="#font-face" data-search="font-face goes inside @font-face. this one loads the font you are reading.">font-face</a><a href="#css3-prefix" data-search="css3-prefix for the few properties that still need a prefix. try selecting the text.">css3-prefix</a></div>
         <div data-intro><strong>Put together</strong><a href="#components">Components</a></div>
         <div data-intro><strong>Use it</strong><a href="#install">Sass</a><a href="#defaults">Project defaults</a><a href="#agents">AI agents</a></div>
         <div data-group><strong>Deprecated mixins</strong><a href="#background-size" data-search="background-size takes a width and height, or a keyword such as cover.">background-size</a><a href="#background-opacity" data-search="background-opacity a see-through background that leaves the text solid.">background-opacity</a><a href="#box-rgba" data-search="box-rgba the same idea from separate red, green and blue values.">box-rgba</a><a href="#border-radius" data-search="border-radius one radius for all four corners.">border-radius</a><a href="#border-radius-separate" data-search="border-radius-separate top left, top right, bottom left, bottom right.">border-radius-separate</a><a href="#box-shadow" data-search="box-shadow pass inset as the last argument for an inner shadow.">box-shadow</a><a href="#text-shadow" data-search="text-shadow same arguments, for text.">text-shadow</a><a href="#flex" data-search="flex how much of the free space an item takes.">flex</a><a href="#columns" data-search="columns column count and gap. unitless gaps are pixels.">columns</a><a href="#box-sizing" data-search="box-sizing both bars are 100% wide with padding. only the first stays inside.">box-sizing</a><a href="#resize" data-search="resize drag the bottom right corner. needs overflow other than visible.">resize</a><a href="#rotate" data-search="rotate plain numbers are degrees; any angle unit works too.">rotate</a><a href="#flip" data-search="flip mirrors the element.">flip</a><a href="#transform" data-search="transform any transform, or several.">transform</a><a href="#transform-origin" data-search="transform-origin the point a transform turns around. the outline is where it started.">transform-origin</a><a href="#transform-style" data-search="transform-style keeps children in 3d space instead of flattening them.">transform-style</a><a href="#transition" data-search="transition hover, focus or tap the button.">transition</a><a href="#keyframes" data-search="keyframes animation name some keyframes, then play them.">keyframes + animation</a><a href="#opacity" data-search="opacity fades the whole element, text included.">opacity</a></div>
@@ -568,6 +568,92 @@
             <p class="support">Chrome 115, Edge 115, Firefox 159, Safari 26 and later. Other browsers simply show the element.</p>
           </div>
         </article>
+        <article class="specimen" id="accordion-transition" data-search="accordion-transition opens to its full height smoothly, without measuring it.">
+          <header>
+            <h3>accordion-transition</h3>
+            <p>Opens to its full height smoothly, without measuring it.</p>
+          </header>
+          <div class="try">
+            <div class="stage"><div class="faq"><details class="demo-accordion-transition" open><summary>Can I change it later?</summary><p>Yes. Whatever you put in here sets the height.</p></details><details class="demo-accordion-transition"><summary>Does it need JavaScript?</summary><p>No. This is a plain details element, so it also works with a keyboard and can be found with search in many browsers.</p></details></div></div>
+          </div>
+          <div class="code" data-tabs>
+            <div class="panes">
+              <div class="pane-css"><span>CSS</span><pre tabindex="0" aria-label="accordion-transition CSS" class="output" data-copy>.demo {
+  <i>interpolate-size</i>: allow-keywords;
+}
+.demo::details-content {
+  <i>block-size</i>: 0;
+  <i>overflow</i>: clip;
+}
+<b>@media</b> (prefers-reduced-motion: no-preference) {
+  .demo::details-content {
+    <i>transition</i>: block-size 0.3s, content-visibility 0.3s;
+    <i>transition-behavior</i>: allow-discrete;
+  }
+}
+.demo[open]::details-content {
+  <i>block-size</i>: auto;
+}</pre></div>
+              <div class="pane-sass"><span>With Sass</span><pre tabindex="0" aria-label="accordion-transition SCSS" class="input" data-copy>.demo {
+  <b>@include accordion-transition</b>(0.3s);
+}</pre></div>
+            </div>
+            <p class="how">Browsers could not animate to height: auto until interpolate-size. ::details-content is the part that opens, and allow-discrete keeps it visible until the closing animation is done.</p>
+            <p class="support">Chrome 131, Edge 131 and later. Not in Firefox or Safari yet. Other browsers open and close it without animation.</p>
+          </div>
+        </article>
+        <article class="specimen" id="scroll-fade" data-search="scroll-fade shows that there is more to scroll to. scroll the list to its end.">
+          <header>
+            <h3>scroll-fade</h3>
+            <p>Shows that there is more to scroll to. Scroll the list to its end.</p>
+          </header>
+          <div class="try">
+            <div class="stage"><div class="frame"><div class="demo-scroll-fade list" tabindex="0" role="group" aria-label="List of cities"><p>Amsterdam</p><p>Barcelona</p><p>Copenhagen</p><p>Dublin</p><p>Edinburgh</p><p>Florence</p><p>Geneva</p><p>Helsinki</p><p>Istanbul</p><p>Lisbon</p></div></div></div>
+          </div>
+          <div class="code" data-tabs>
+            <div class="panes">
+              <div class="pane-css"><span>CSS</span><pre tabindex="0" aria-label="scroll-fade CSS" class="output" data-copy><b>@media</b> screen and (prefers-reduced-motion: no-preference) {
+  <b>@supports</b> (animation-timeline: scroll()) {
+    .demo {
+      <i>mask-image</i>: linear-gradient(to bottom, transparent, #000 min(var(--scroll-fade-start), 64px), #000 calc(100% - min(var(--scroll-fade-end), 64px)), transparent);
+      <i>animation</i>: scroll-fade-start linear both, scroll-fade-end linear both;
+      <i>animation-timeline</i>: scroll(self y);
+      <i>animation-range</i>: 0% 100000px, calc(100% - 100000px) 100%;
+    }
+  }
+}
+<b>@property</b> --scroll-fade-start {
+  <i>syntax</i>: "&lt;length&gt;";
+  <i>inherits</i>: false;
+  <i>initial-value</i>: 0px;
+}
+<b>@property</b> --scroll-fade-end {
+  <i>syntax</i>: "&lt;length&gt;";
+  <i>inherits</i>: false;
+  <i>initial-value</i>: 0px;
+}
+<b>@keyframes</b> scroll-fade-start {
+  to {
+    <i>--scroll-fade-start</i>: 100000px;
+  }
+}
+<b>@keyframes</b> scroll-fade-end {
+  from {
+    <i>--scroll-fade-end</i>: 100000px;
+  }
+}
+.demo {
+  <i>overflow</i>: auto;
+}</pre></div>
+              <div class="pane-sass"><span>With Sass</span><pre tabindex="0" aria-label="scroll-fade SCSS" class="input" data-copy>.demo {
+  <b>@include scroll-fade</b>(64px);
+  <i>overflow</i>: auto;
+}</pre></div>
+            </div>
+            <p class="how">A mask hides the edges. Two scroll-driven animations count the pixels above and below, and min() stops the fade from growing past its size. With nothing above, the top does not fade.</p>
+            <p class="support">Chrome 120, Edge 120, Firefox 159, Safari 26 and later. Other browsers show the edges without a fade.</p>
+          </div>
+        </article>
         <article class="specimen" id="popover-transition" data-search="popover-transition animates on the way in and on the way out.">
           <header>
             <h3>popover-transition</h3>
@@ -818,6 +904,34 @@
 
       <section data-group>
         <h2>Everything else</h2>
+        <article class="specimen" id="line-clamp" data-search="line-clamp cuts text after a number of lines.">
+          <header>
+            <h3>line-clamp</h3>
+            <p>Cuts text after a number of lines.</p>
+          </header>
+          <div class="try">
+            <div class="stage" style="--lines: 3"><div class="frame"><p class="demo-line-clamp">The night train leaves just after nine and reaches the coast before breakfast. Bring something to read, a warm sweater and a snack, because the restaurant car closes early. The window seats on the left have the best view of the lake, and the sun comes up over the mountains around six.</p></div></div>
+            <form class="controls" data-mixin="line-clamp" aria-label="Adjust line-clamp" hidden>
+              <label><span>Lines</span><input type="range" name="lines" min="1" max="6" step="1" data-unit="" value="3" autocomplete="off"><output>3</output></label>
+              <div class="actions"><button type="reset">Reset</button><button type="button" class="share">Copy link</button></div>
+            </form>
+          </div>
+          <div class="code" data-tabs>
+            <div class="panes">
+              <div class="pane-css"><span>CSS</span><pre tabindex="0" aria-label="line-clamp CSS" class="output" data-copy>.demo {
+  <i>display</i>: -webkit-box;
+  <i>-webkit-box-orient</i>: vertical;
+  <i>-webkit-line-clamp</i>: 3;
+  <i>overflow</i>: hidden;
+}</pre></div>
+              <div class="pane-sass"><span>With Sass</span><pre tabindex="0" aria-label="line-clamp SCSS" class="input" data-copy>.demo {
+  <b>@include line-clamp</b>(3);
+}</pre></div>
+            </div>
+            <p class="how">These old -webkit- properties only work together, and every browser supports them, Firefox included. The full text stays available to screen readers.</p>
+            <p class="support">Chrome 6, Edge 79, Firefox 68, Safari 5 and later. Older browsers show all the text.</p>
+          </div>
+        </article>
         <article class="specimen" id="font-face" data-search="font-face goes inside @font-face. this one loads the font you are reading.">
           <header>
             <h3>font-face</h3>

@@ -352,6 +352,16 @@ section:nth-of-type(7) { --tint: #ffc6d8; }
   p { height: 180px; display: grid; place-items: center; }
   .tile { margin: 0 auto 24px; }
 }
+.list { height: 230px; p { padding: 10px 4px; border-bottom: 1px solid #d3d9e6; font-weight: 600; } }
+.faq {
+  width: 100%;
+  max-width: 400px;
+  min-height: 230px;
+  @include stack(10px);
+  details { padding: 0 18px; background: #fff; border-radius: 12px; }
+  summary { padding: 14px 0; font-weight: 700; cursor: pointer; }
+  p { padding-bottom: 16px; font-size: 15px; }
+}
 .pop { padding: 32px; border: 0; color: $ink; border-radius: 12px; @include smooth-shadow(40px, 0.35, $ink); }
 
 footer {

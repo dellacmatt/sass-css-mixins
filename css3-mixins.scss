@@ -950,3 +950,92 @@ $-warned: ();
     }
   }
 }
+
+
+/// Accordion Transition - opens and closes a details element smoothly, whatever its height.
+/// Older browsers open and close it without animation.
+/// @param {Time} $duration [$default-duration] - Duration
+
+@mixin accordion-transition($duration: $default-duration) {
+  interpolate-size: allow-keywords;
+
+  &::details-content {
+    block-size: 0;
+    overflow: clip;
+
+    @include motion-safe {
+      transition: block-size $duration, content-visibility $duration;
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  &[open]::details-content {
+    block-size: auto;
+  }
+}
+
+
+/// Scroll Fade - fades the edges of a scrolling element where there is more to see.
+/// Nothing fades when everything fits, or in browsers without scroll-driven animations.
+/// Sets the animation property, so it cannot share an element with scroll-reveal.
+/// @param {Size} $size [2rem] - Length of the fade
+/// @param {String} $axis [vertical] - vertical, or horizontal for a row that reads left to right
+
+@mixin scroll-fade($size: 2rem, $axis: vertical) {
+  $directions: ('vertical': to bottom, 'horizontal': to right);
+  $timelines: ('vertical': y, 'horizontal': x);
+
+  @if not map.has-key($directions, $axis) {
+    @error 'scroll-fade: $axis must be vertical or horizontal, got "#{$axis}".';
+  }
+
+  $size: -with-unit($size, 1px);
+
+  @media screen {
+    @include motion-safe {
+      @supports (animation-timeline: scroll()) {
+        mask-image: linear-gradient(#{map.get($directions, $axis)}, transparent, #000 min(var(--scroll-fade-start), #{$size}), #000 calc(100% - min(var(--scroll-fade-end), #{$size})), transparent);
+        // The properties count the pixels scrolled past and still to go. The range is
+        // longer than any page, as Chrome keeps a finished animation when content shrinks.
+        animation: scroll-fade-start linear both, scroll-fade-end linear both;
+        animation-timeline: scroll(self #{map.get($timelines, $axis)});
+        animation-range: 0% 100000px, calc(100% - 100000px) 100%;
+      }
+    }
+  }
+
+  @at-root {
+    // Only registered properties can be animated smoothly.
+    @each $edge in start, end {
+      @property --scroll-fade-#{$edge} {
+        syntax: '<length>';
+        inherits: false;
+        initial-value: 0px;
+      }
+    }
+
+    @keyframes scroll-fade-start {
+      to {
+        --scroll-fade-start: 100000px;
+      }
+    }
+
+    @keyframes scroll-fade-end {
+      from {
+        --scroll-fade-end: 100000px;
+      }
+    }
+  }
+}
+
+
+/// Line Clamp - cuts text off after a number of lines and adds an ellipsis.
+/// Bottom padding shows part of the next line, so put padding on a parent.
+/// @param {Number} $lines [3] - Number of lines
+
+@mixin line-clamp($lines: 3) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: #{$lines};
+  overflow: hidden;
+}

@@ -21,6 +21,15 @@ const features = {
   'query-container': { needs: ['properties.container-type'], fallback: 'Older browsers skip container styles.' },
   'container-up': { needs: ['at-rules.container'], fallback: 'Older browsers skip container styles.' },
   'scroll-reveal': { needs: ['properties.animation-timeline.view', 'properties.animation-range'], fallback: 'Other browsers simply show the element.' },
+  'accordion-transition': {
+    needs: ['selectors.details-content', 'properties.interpolate-size', 'properties.transition-behavior'],
+    fallback: 'Other browsers open and close it without animation.',
+  },
+  'scroll-fade': {
+    needs: ['properties.animation-timeline.scroll', 'properties.animation-range', 'at-rules.property', 'properties.mask-image'],
+    fallback: 'Other browsers show the edges without a fade.',
+  },
+  'line-clamp': { needs: ['properties.line-clamp'], prefixed: true, fallback: 'Older browsers show all the text.' },
   'popover-transition': {
     needs: ['at-rules.starting-style', 'properties.transition-behavior', 'selectors.popover-open'],
     fallback: 'Older browsers open and close it without animation.',
@@ -32,7 +41,7 @@ function version(feature, browser, prefixed) {
   if (!compat) throw new Error(`No browser data for css.${feature}`);
   const versions = [compat.support[browser]]
     .flat()
-    .filter((entry) => entry.version_added && !entry.flags && !entry.version_removed)
+    .filter((entry) => entry.version_added && entry.version_added !== 'preview' && !entry.flags && !entry.version_removed)
     .filter((entry) => !entry.prefix || (prefixed && entry.prefix === '-webkit-'))
     .map((entry) => parseFloat(entry.version_added));
   if (versions.length === 0) return Infinity;
@@ -42,11 +51,13 @@ function version(feature, browser, prefixed) {
 function support(name) {
   const entry = features[name];
   if (!entry) return 'All current browsers.';
-  const versions = Object.entries(browsers).map(([id, label]) => {
-    const newest = Math.max(...entry.needs.map((feature) => version(feature, id, entry.prefixed)));
-    return newest === Infinity ? `not ${label}` : `${label} ${newest}`;
-  });
-  return `${versions.join(', ')} and later. ${entry.fallback}`;
+  const versions = Object.entries(browsers).map(([id, label]) => [
+    label,
+    Math.max(...entry.needs.map((feature) => version(feature, id, entry.prefixed))),
+  ]);
+  const yes = versions.filter(([, newest]) => newest !== Infinity).map((parts) => parts.join(' '));
+  const no = versions.filter(([, newest]) => newest === Infinity).map(([label]) => label);
+  return `${yes.join(', ')} and later.${no.length > 0 ? ` Not in ${no.join(' or ')} yet.` : ''} ${entry.fallback}`;
 }
 
 module.exports = { support, features };

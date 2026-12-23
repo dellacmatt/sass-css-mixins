@@ -102,6 +102,7 @@ const cases = [
   ['transition(color, var(--d), ease)', 'transition: color var(--d) ease;'],
   ['transition(color var(--d), opacity 1s)', 'transition: color var(--d), opacity 1s;'],
   ['transition(color 1s, var(--more))', 'transition: color 1s, var(--more);'],
+  ['line-clamp(2)', 'display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;'],
   ['query-container', 'container-type: inline-size;'],
   ['query-container(card)', 'container-type: inline-size; container-name: card;'],
 ];
@@ -138,6 +139,23 @@ test('scroll-reveal only animates when supported and wanted', () => {
     include('scroll-reveal'),
     /^@media screen and \(prefers-reduced-motion: no-preference\) \{ @supports \(animation-timeline: view\(\)\) \{ a \{ .*\} \} \} @keyframes scroll-reveal \{/,
   );
+});
+
+test('accordion-transition', () => {
+  assert.equal(
+    include('accordion-transition(1s)'),
+    'a { interpolate-size: allow-keywords; } a::details-content { block-size: 0; overflow: clip; } ' +
+      '@media (prefers-reduced-motion: no-preference) { a::details-content { transition: block-size 1s, content-visibility 1s; transition-behavior: allow-discrete; } } ' +
+      'a[open]::details-content { block-size: auto; }',
+  );
+});
+
+test('scroll-fade', () => {
+  const css = include('scroll-fade(20px, horizontal)');
+  assert.match(css, /^@media screen and \(prefers-reduced-motion: no-preference\) \{ @supports \(animation-timeline: scroll\(\)\) \{ a \{/);
+  assert.match(css, /linear-gradient\(to right, .*scroll\(self x\); animation-range: 0% 100000px, calc\(100% - 100000px\) 100%;/);
+  assert.match(css, /@property --scroll-fade-start \{ syntax: "<length>"; inherits: false; initial-value: 0px; \}/);
+  assert.throws(() => include('scroll-fade($axis: up)'), /must be vertical or horizontal/);
 });
 
 test('popover-transition', () => {

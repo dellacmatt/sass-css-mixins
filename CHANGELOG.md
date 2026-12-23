@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 (2026-12-23)
+
+### New
+
+- `scroll-fade` fades the edges of a scrolling element where there is more to see
+- `accordion-transition` opens and closes a `<details>` element smoothly, whatever its height
+- `line-clamp` cuts text after a number of lines
+
 ## 1.0.1 (2026-12-23)
 
 ### Fixed

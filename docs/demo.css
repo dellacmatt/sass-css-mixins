@@ -1051,6 +1051,41 @@ section:nth-of-type(7) {
   margin: 0 auto 24px;
 }
 
+.list {
+  height: 230px;
+}
+.list p {
+  padding: 10px 4px;
+  border-bottom: 1px solid #d3d9e6;
+  font-weight: 600;
+}
+
+.faq {
+  width: 100%;
+  max-width: 400px;
+  min-height: 230px;
+}
+.faq > * {
+  margin-block: 0;
+}
+.faq > * + * {
+  margin-block-start: 10px;
+}
+.faq details {
+  padding: 0 18px;
+  background: #fff;
+  border-radius: 12px;
+}
+.faq summary {
+  padding: 14px 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+.faq p {
+  padding-bottom: 16px;
+  font-size: 15px;
+}
+
 .pop {
   padding: 32px;
   border: 0;
@@ -1522,6 +1557,57 @@ footer a {
   }
 }
 
+.demo-accordion-transition {
+  interpolate-size: allow-keywords;
+}
+.demo-accordion-transition::details-content {
+  block-size: 0;
+  overflow: clip;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo-accordion-transition::details-content {
+    transition: block-size 0.3s, content-visibility 0.3s;
+    transition-behavior: allow-discrete;
+  }
+}
+.demo-accordion-transition[open]::details-content {
+  block-size: auto;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .demo-scroll-fade {
+      mask-image: linear-gradient(to bottom, transparent, #000 min(var(--scroll-fade-start), 64px), #000 calc(100% - min(var(--scroll-fade-end), 64px)), transparent);
+      animation: scroll-fade-start linear both, scroll-fade-end linear both;
+      animation-timeline: scroll(self y);
+      animation-range: 0% 100000px, calc(100% - 100000px) 100%;
+    }
+  }
+}
+@property --scroll-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --scroll-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes scroll-fade-start {
+  to {
+    --scroll-fade-start: 100000px;
+  }
+}
+@keyframes scroll-fade-end {
+  from {
+    --scroll-fade-end: 100000px;
+  }
+}
+.demo-scroll-fade {
+  overflow: auto;
+}
+
 .demo-popover-transition {
   opacity: 0;
   transform: translateY(24px);
@@ -1579,6 +1665,13 @@ footer a {
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
+}
+
+.demo-line-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
 }
 
 @font-face {

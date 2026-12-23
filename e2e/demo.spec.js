@@ -19,8 +19,8 @@ test.afterEach(() => expect(errors).toEqual([]));
 
 test('the browser accepts all the CSS on the page', async ({ page }) => {
   const rejected = await page.evaluate(() => {
-    // Needed by one browser and ignored by the others, or not allowed outside @font-face.
-    const skip = ['-webkit-backdrop-filter', '-webkit-user-select', 'src', 'font-display', 'font-weight'];
+    // Needed by one browser and ignored by the others, or not allowed outside @font-face and @property.
+    const skip = ['-webkit-backdrop-filter', '-webkit-user-select', 'src', 'font-display', 'font-weight', 'syntax', 'inherits', 'initial-value'];
     const found = [];
     for (const pre of document.querySelectorAll('.output')) {
       for (const [line, property, value] of pre.textContent.matchAll(/^\s+([\w-]+): (.+);$/gm)) {
@@ -30,7 +30,7 @@ test('the browser accepts all the CSS on the page', async ({ page }) => {
     return found;
   });
   // These have a documented fallback while browsers catch up.
-  const optional = /^(animation-timeline|animation-range|transition: .*overlay)/;
+  const optional = /^(animation-timeline|animation-range|interpolate-size|transition: .*overlay)/;
   expect(rejected.filter((line) => !optional.test(line))).toEqual([]);
 });
 
@@ -83,6 +83,38 @@ test('popover-transition opens and fully closes', async ({ page }) => {
   await expect(popover).toHaveCSS('opacity', '1');
   await popover.getByRole('button', { name: 'Got it' }).click();
   await expect(popover).toBeHidden();
+});
+
+test('scroll-fade only fades the side with more to see', async ({ page }) => {
+  const list = page.locator('.demo-scroll-fade');
+  await list.scrollIntoViewIfNeeded();
+  test.skip(!(await page.evaluate(() => CSS.supports('animation-timeline', 'scroll()'))), 'Needs scroll-driven animations');
+  // How many pixels there are to see above and below.
+  const rest = async () => [await style(list, '--scroll-fade-start'), await style(list, '--scroll-fade-end')].map((value) => Math.round(parseFloat(value)));
+  const total = await list.evaluate((element) => element.scrollHeight - element.clientHeight);
+  await expect.poll(rest).toEqual([0, total]);
+  await list.evaluate((element) => element.scrollTo(0, element.scrollHeight));
+  await expect.poll(rest).toEqual([total, 0]);
+  // Everything fits, so there is nothing to hint at.
+  await list.evaluate((element) => element.replaceChildren(element.firstElementChild));
+  await expect.poll(rest).toEqual([0, 0]);
+});
+
+test('accordion-transition opens to the full height and closes', async ({ page }) => {
+  const closed = page.locator('.demo-accordion-transition').last();
+  const height = () => closed.evaluate((element) => element.offsetHeight);
+  const before = await height();
+  await closed.locator('summary').click();
+  await expect.poll(height).toBeGreaterThan(before + 40);
+  await expect(closed.locator('p')).toBeVisible();
+  await closed.locator('summary').click();
+  await expect.poll(height).toBe(before);
+});
+
+test('line-clamp cuts the text', async ({ page }) => {
+  const text = page.locator('.demo-line-clamp');
+  expect(await text.evaluate((element) => Math.round(element.offsetHeight / parseFloat(getComputedStyle(element).lineHeight)))).toBe(3);
+  expect(await text.evaluate((element) => element.scrollHeight > element.offsetHeight)).toBe(true);
 });
 
 test('controls change the example, the code and the CSS', async ({ page }) => {

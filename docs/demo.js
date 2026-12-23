@@ -80,6 +80,8 @@
       rule(`border: 1px solid ${one}`, `box-shadow: 0 0 0 1px ${two}, 0 0 0 2px ${three}`, `border-radius: ${radius}`),
     'box-shadow': (x, y, blur, color) => rule(`box-shadow: ${x} ${y} ${blur} ${color}`),
     'text-shadow': (x, y, blur, color) => rule(`text-shadow: ${x} ${y} ${blur} ${color}`),
+    'line-clamp': (lines) =>
+      rule('display: -webkit-box', '-webkit-box-orient: vertical', `-webkit-line-clamp: ${lines}`, 'overflow: hidden'),
     box: (orient, pack, align) => {
       const positions = { start: 'flex-start', end: 'flex-end', justify: 'space-between' };
       return rule(

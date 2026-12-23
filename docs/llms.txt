@@ -651,6 +651,103 @@ Compiles to:
 }
 ```
 
+### accordion-transition
+
+Accordion Transition - opens and closes a details element smoothly, whatever its height. Older browsers open and close it without animation.
+
+`@mixin accordion-transition($duration: $default-duration)`
+
+- `$duration` (Time): Duration
+
+Browsers: Chrome 131, Edge 131 and later. Not in Firefox or Safari yet. Other browsers open and close it without animation.
+
+How it works: Browsers could not animate to height: auto until interpolate-size. ::details-content is the part that opens, and allow-discrete keeps it visible until the closing animation is done.
+
+```scss
+.demo {
+  @include accordion-transition(0.3s);
+}
+```
+
+Compiles to:
+
+```css
+.demo {
+  interpolate-size: allow-keywords;
+}
+.demo::details-content {
+  block-size: 0;
+  overflow: clip;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo::details-content {
+    transition: block-size 0.3s, content-visibility 0.3s;
+    transition-behavior: allow-discrete;
+  }
+}
+.demo[open]::details-content {
+  block-size: auto;
+}
+```
+
+### scroll-fade
+
+Scroll Fade - fades the edges of a scrolling element where there is more to see. Nothing fades when everything fits, or in browsers without scroll-driven animations. Sets the animation property, so it cannot share an element with scroll-reveal.
+
+`@mixin scroll-fade($size: 2rem, $axis: vertical)`
+
+- `$size` (Size): Length of the fade
+- `$axis` (String): vertical, or horizontal for a row that reads left to right
+
+Browsers: Chrome 120, Edge 120, Firefox 159, Safari 26 and later. Other browsers show the edges without a fade.
+
+How it works: A mask hides the edges. Two scroll-driven animations count the pixels above and below, and min() stops the fade from growing past its size. With nothing above, the top does not fade.
+
+```scss
+.demo {
+  @include scroll-fade(64px);
+  overflow: auto;
+}
+```
+
+Compiles to:
+
+```css
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .demo {
+      mask-image: linear-gradient(to bottom, transparent, #000 min(var(--scroll-fade-start), 64px), #000 calc(100% - min(var(--scroll-fade-end), 64px)), transparent);
+      animation: scroll-fade-start linear both, scroll-fade-end linear both;
+      animation-timeline: scroll(self y);
+      animation-range: 0% 100000px, calc(100% - 100000px) 100%;
+    }
+  }
+}
+@property --scroll-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --scroll-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes scroll-fade-start {
+  to {
+    --scroll-fade-start: 100000px;
+  }
+}
+@keyframes scroll-fade-end {
+  from {
+    --scroll-fade-end: 100000px;
+  }
+}
+.demo {
+  overflow: auto;
+}
+```
+
 ### popover-transition
 
 Popover Transition - animates a popover or dialog both when it opens and when it closes. Older browsers show and hide it without animation.
@@ -903,6 +1000,35 @@ Compiles to:
 ```
 
 ## Everything else
+
+### line-clamp
+
+Line Clamp - cuts text off after a number of lines and adds an ellipsis. Bottom padding shows part of the next line, so put padding on a parent.
+
+`@mixin line-clamp($lines: 3)`
+
+- `$lines` (Number): Number of lines
+
+Browsers: Chrome 6, Edge 79, Firefox 68, Safari 5 and later. Older browsers show all the text.
+
+How it works: These old -webkit- properties only work together, and every browser supports them, Firefox included. The full text stays available to screen readers.
+
+```scss
+.demo {
+  @include line-clamp(3);
+}
+```
+
+Compiles to:
+
+```css
+.demo {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+```
 
 ### font-face
 

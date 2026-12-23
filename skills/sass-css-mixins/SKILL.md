@@ -32,4 +32,7 @@ If the project does not use Sass, take the compiled CSS from [reference.md](refe
 | Small controls on touch screens | `tap-target` |
 | Any custom animation | wrap it in `motion-safe` |
 | Reveal on scroll | `scroll-reveal` |
+| Hint that an area scrolls | `scroll-fade` |
+| Accordion, on a details element | `accordion-transition` |
+| Text cut after a few lines | `line-clamp` |
 | Popover or dialog opening and closing | `popover-transition` |
