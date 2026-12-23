@@ -1,4 +1,4 @@
-# Sass CSS Mixins 1.0.0
+# Sass CSS Mixins 1.0.1
 
 > Sass mixins for fluid type, smooth shadows, vivid gradients, container queries, accessible motion and more. One file, no dependencies, plain CSS out.
 

@@ -1,6 +1,6 @@
 {
   "name": "sass-css-mixins",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Sass mixins for fluid type, smooth shadows, vivid gradients, container queries, accessible motion and more",
   "keywords": [
     "sass",
