@@ -235,7 +235,7 @@ Smooth Shadow - several soft layers instead of one hard edged shadow
 `@mixin smooth-shadow($distance: 32px, $opacity: $default-shadow-opacity, $color: $default-shadow-color, $layers: 5)`
 
 - `$distance` (Size): How far the shadow falls
-- `$opacity` (Number): Combined opacity of the layers
+- `$opacity` (Number): Combined opacity of the layers, e.g. 0.25 or 25%
 - `$color` (Color): Color
 - `$layers` (Number): Number of layers
 
@@ -289,7 +289,7 @@ Compiles to:
 
 ### gradient-text
 
-Gradient Text
+Gradient Text - prints in the start color, since browsers leave out backgrounds on paper
 
 `@mixin gradient-text($startColor: $default-start-color, $endColor: $default-end-color, $direction: to right)`
 
@@ -315,6 +315,11 @@ Compiles to:
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+@media print {
+  .demo {
+    color: #b81d55;
+  }
 }
 ```
 
@@ -358,7 +363,7 @@ Glass - blurs whatever is behind the element
 `@mixin glass($color: #fff, $opacity: 0.6, $blur: 12px)`
 
 - `$color` (Color): Tint
-- `$opacity` (Number): Tint opacity, keep it high enough for text to stay readable
+- `$opacity` (Number): Tint opacity such as 0.6 or 60%, keep it high enough for text to stay readable
 - `$blur` (Size): Blur
 
 Browsers: Chrome 76, Edge 79, Firefox 103, Safari 9 and later. Older browsers show the tint without the blur.
@@ -608,7 +613,7 @@ Compiles to:
 
 ### scroll-reveal
 
-Scroll Reveal - fades and slides an element in as it scrolls into view. The element is simply visible in browsers without scroll-driven animations and for people who prefer reduced motion.
+Scroll Reveal - fades and slides an element in as it scrolls into view. The element is simply visible in browsers without scroll-driven animations, for people who prefer reduced motion and on paper.
 
 `@mixin scroll-reveal($distance: 48px, $end: cover 30%)`
 
@@ -628,7 +633,7 @@ How it works: The animation is driven by the element's position on screen instea
 Compiles to:
 
 ```css
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .demo {
       --scroll-reveal-distance: 48px;

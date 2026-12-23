@@ -83,13 +83,25 @@ const cases = [
   ['fluid-type(16px, 24px)', 'font-size: clamp(1rem, 0.8333rem + 0.8333vw, 1.5rem);'],
   ['smooth-shadow(40px, 0.2, #000, 2)', 'box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1), 0 40px 80px rgba(0, 0, 0, 0.1);'],
   ['vivid-gradient(red, blue, 45deg)', 'background-color: red; background-image: linear-gradient(45deg, red, blue); background-image: linear-gradient(45deg in oklch, red, blue);'],
-  ['gradient-text(red, blue)', 'background-image: linear-gradient(to right, red, blue); -webkit-background-clip: text; background-clip: text; color: transparent;'],
   ['gradient-border(red, blue)', 'border: 2px solid transparent; border-radius: 5px; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(to right, red, blue) border-box;'],
   ['glass', 'background-color: rgba(255, 255, 255, 0.6); border: 1px solid rgba(255, 255, 255, 0.3); -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5);'],
   ['light-dark(color, #000, #fff)', 'color: #000; color: light-dark(#000, #fff);'],
   ['glass(var(--tint))', 'background-color: color-mix(in srgb, var(--tint) 60%, transparent); border: 1px solid color-mix(in srgb, var(--tint) 30%, transparent); -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5);'],
   ['smooth-shadow(40px, 0.25, var(--shadow), 1)', 'box-shadow: 0 40px 80px color-mix(in srgb, var(--shadow) 25%, transparent);'],
   ['smooth-shadow(40px, 0.25, oklch(60% 0.1 20), 1)', 'box-shadow: 0 40px 80px oklch(60% 0.1 20deg / 0.25);'],
+  // Percentages, zeros, transparent colors and quoted directions
+  ['glass($opacity: 60%)', 'background-color: rgba(255, 255, 255, 0.6); border: 1px solid rgba(255, 255, 255, 0.3); -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5);'],
+  ['background-opacity(#000, 50%)', 'background: rgba(0, 0, 0, 0.5);'],
+  ['smooth-shadow(40px, 25%, #000, 1)', 'box-shadow: 0 40px 80px rgba(0, 0, 0, 0.25);'],
+  ['smooth-shadow(40px, 0.5, rgba(0, 0, 0, 0.2), 1)', 'box-shadow: 0 40px 80px rgba(0, 0, 0, 0.1);'],
+  ['smooth-shadow(40, 0.5, #000, 1)', 'box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);'],
+  ['wrapper($gutter: 0)', 'width: min(75rem, 100% - 2 * 0px); margin-inline: auto;'],
+  ['auto-grid(0, 0)', 'display: grid; grid-template-columns: repeat(auto-fit, minmax(min(0px, 100%), 1fr)); gap: 0;'],
+  ['fluid-type(0, 24px)', 'font-size: clamp(0rem, -0.5rem + 2.5vw, 1.5rem);'],
+  ['vivid-gradient(red, blue, "to left")', 'background-color: red; background-image: linear-gradient(to left, red, blue); background-image: linear-gradient(to left in oklch, red, blue);'],
+  ['transition(color, var(--d), ease)', 'transition: color var(--d) ease;'],
+  ['transition(color var(--d), opacity 1s)', 'transition: color var(--d), opacity 1s;'],
+  ['transition(color 1s, var(--more))', 'transition: color 1s, var(--more);'],
   ['query-container', 'container-type: inline-size;'],
   ['query-container(card)', 'container-type: inline-size; container-name: card;'],
 ];
@@ -97,6 +109,10 @@ const cases = [
 // Mixins that output more than one flat rule: [call, expected CSS]
 const nestedCases = [
   ['light-dark(--text, #000, #fff)', 'a { --text: #000; } @supports (color: light-dark(#000, #fff)) { a { --text: light-dark(#000, #fff); } }'],
+  ['gradient-text(red, blue)', 'a { background-image: linear-gradient(to right, red, blue); -webkit-background-clip: text; background-clip: text; color: transparent; } @media print { a { color: red; } }'],
+  // With variables an earlier declaration is no fallback, so these need @supports.
+  ['vivid-gradient(var(--a), blue)', 'a { background-color: var(--a); background-image: linear-gradient(to right, var(--a), blue); } @supports (background-image: linear-gradient(to right in oklch, #000, #fff)) { a { background-image: linear-gradient(to right in oklch, var(--a), blue); } }'],
+  ['light-dark(color, var(--a), #fff)', 'a { color: var(--a); } @supports (color: light-dark(#000, #fff)) { a { color: light-dark(var(--a), #fff); } }'],
   ['stack', 'a > * { margin-block: 0; } a > * + * { margin-block-start: 1rem; }'],
   ['focus-ring', 'a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }'],
   ['motion-safe { color: red; }', '@media (prefers-reduced-motion: no-preference) { a { color: red; } }'],
@@ -120,7 +136,7 @@ test('tap-target', () => {
 test('scroll-reveal only animates when supported and wanted', () => {
   assert.match(
     include('scroll-reveal'),
-    /^@media \(prefers-reduced-motion: no-preference\) \{ @supports \(animation-timeline: view\(\)\) \{ a \{ .*\} \} \} @keyframes scroll-reveal \{/,
+    /^@media screen and \(prefers-reduced-motion: no-preference\) \{ @supports \(animation-timeline: view\(\)\) \{ a \{ .*\} \} \} @keyframes scroll-reveal \{/,
   );
 });
 
@@ -160,6 +176,9 @@ test('font-face', () => {
     face("'My Font', $woffFileSrc: 'f.woff', $display: block"),
     '@font-face { font-family: "My Font"; src: url("f.woff") format("woff"); font-display: block; }',
   );
+  // The extension wins over the position of the argument.
+  assert.match(face("'My Font', 'f.woff', 'f.TTF?v=2'"), /url\("f\.woff"\) format\("woff"\), url\("f\.TTF\?v=2"\) format\("truetype"\)/);
+  assert.throws(() => face("'My Font', 'f.EOT', 'f.woff'"), /Eot files are no longer supported/);
   assert.throws(() => face("'My Font', 'f.eot', 'f.woff'"), /Eot files are no longer supported/);
   assert.throws(() => face("'My Font'"), /at least one font file/);
 });

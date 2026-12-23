@@ -45,7 +45,7 @@
         '-webkit-background-clip: text',
         'background-clip: text',
         'color: transparent',
-      ),
+      ) + `\n@media print {\n  .demo {\n    color: ${start};\n  }\n}`,
     'gradient-border': (start, end, width, radius) =>
       rule(
         `border: ${width} solid transparent`,
@@ -96,7 +96,11 @@
 
   const write = (name, values) => `.demo {\n  @include ${name}(${values.join(', ')});\n}`;
   const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const highlight = (scss) => escape(scss).replace(/@include [\w-]+/g, '<b>$&</b>');
+  // Marks at-rules and property names in CSS and Sass.
+  const highlight = (code) =>
+    escape(code)
+      .replace(/@(?:include )?[\w-]+/g, '<b>$&</b>')
+      .replace(/^( +)([\w-]+)(?=: .*;$)/gm, '$1<i>$2</i>');
 
   if (typeof module !== 'undefined') {
     module.exports = { outputs, write, escape, highlight };
@@ -143,6 +147,46 @@
     );
   }
 
+  // One switch between CSS and Sass for the whole page
+
+  const setLanguage = (language) => {
+    document.documentElement.dataset.lang = language;
+    for (const button of $$('.tab-bar button')) button.setAttribute('aria-pressed', button.value === language);
+  };
+
+  for (const code of $$('.code[data-tabs]')) {
+    const bar = document.createElement('div');
+    bar.className = 'tab-bar';
+    for (const [value, text] of [['css', 'CSS'], ['sass', 'Sass']]) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.value = value;
+      button.textContent = text;
+      button.addEventListener('click', () => {
+        // Every example changes height, so keep this one where it is.
+        const before = button.getBoundingClientRect().top;
+        setLanguage(value);
+        scrollBy({ top: button.getBoundingClientRect().top - before, behavior: 'instant' });
+        try {
+          localStorage.setItem('language', value);
+        } catch {
+          // Storage can be turned off. The choice then lasts until the page closes.
+        }
+      });
+      bar.append(button);
+    }
+    $('.panes', code).prepend(bar);
+    code.classList.add('tabs');
+  }
+
+  let language = 'css';
+  try {
+    if (localStorage.getItem('language') === 'sass') language = 'sass';
+  } catch {
+    // Storage can be turned off.
+  }
+  setLanguage(language);
+
   // Live controls
 
   for (const form of $$('form.controls')) {
@@ -161,7 +205,7 @@
         if (output) output.value = values[index];
       });
       $('.input', specimen).innerHTML = highlight(write(name, values));
-      $('.output', specimen).textContent = css;
+      $('.output', specimen).innerHTML = highlight(css);
       style.textContent = css.replace(/\.demo\b/g, `.demo-${name}`);
     };
 
@@ -216,6 +260,19 @@
       menu.focus();
     }
   });
+
+  // Marks the recipe that is being read.
+  const links = new Map($$('.index a').map((link) => [link.hash.slice(1), link]));
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) links.get(target.id)?.setAttribute('aria-current', 'true');
+        else links.get(target.id)?.removeAttribute('aria-current');
+      }
+    },
+    { rootMargin: '-30% 0px -70% 0px' },
+  );
+  for (const specimen of $$('.specimen')) observer.observe(specimen);
 
   search.addEventListener('input', () => {
     const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);

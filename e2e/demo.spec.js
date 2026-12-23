@@ -113,13 +113,37 @@ test('every recipe shows plain CSS before Sass', async ({ page }) => {
   expect(new Set(order)).toEqual(new Set(['output,input']));
 });
 
+test('CSS and Sass share a panel, and the choice is remembered', async ({ page }) => {
+  const glass = page.locator('#glass');
+  await expect(glass.locator('.output')).toBeVisible();
+  await expect(glass.locator('.input')).toBeHidden();
+  const button = glass.getByRole('button', { name: 'Sass', exact: true });
+  await button.scrollIntoViewIfNeeded();
+  const top = () => button.evaluate((element) => Math.round(element.getBoundingClientRect().top));
+  const before = await top();
+  await button.click();
+  expect(Math.abs((await top()) - before)).toBeLessThanOrEqual(2);
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
+  await page.reload();
+  await expect(glass.locator('.input')).toBeVisible();
+  await expect(glass.locator('.output')).toBeHidden();
+});
+
+test('revealed and gradient text elements are there on paper', async ({ page }) => {
+  await page.emulateMedia({ media: 'print' });
+  const reveals = page.locator('.demo-scroll-reveal');
+  for (let index = 0; index < (await reveals.count()); index++) expect(await style(reveals.nth(index), 'opacity')).toBe('1');
+  expect(await style(page.locator('.demo-gradient-text'), 'color')).toBe('rgb(184, 29, 85)');
+});
+
 test('copy buttons copy', async ({ page, context, browserName }) => {
   test.skip(browserName !== 'chromium', 'Only Chrome lets tests read the clipboard');
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.getByRole('button', { name: 'Copy glass SCSS' }).click();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('.demo {\n  @include glass(#ffffff, 0.55, 8px);\n}');
   await page.getByRole('button', { name: 'Copy glass CSS' }).click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('backdrop-filter: blur(8px) saturate(1.5);');
+  await page.locator('#glass').getByRole('button', { name: 'Sass', exact: true }).click();
+  await page.getByRole('button', { name: 'Copy glass SCSS' }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('.demo {\n  @include glass(#ffffff, 0.55, 8px);\n}');
   await page.locator('#glass').getByRole('button', { name: 'Copy link' }).click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('http://127.0.0.1:4173/?color=%23ffffff&opacity=0.55&blur=8#glass');
 });
@@ -150,7 +174,7 @@ test('dark mode follows the system and remembers a choice', async ({ page }) => 
   const background = () => style(page.locator('body'), 'background-color');
   expect(await background()).toBe('rgb(255, 255, 255)');
   await page.emulateMedia({ colorScheme: 'dark' });
-  expect(await background()).toBe('rgb(16, 24, 43)');
+  expect(await background()).toBe('rgb(13, 20, 38)');
   await page.getByRole('button', { name: 'Light mode' }).click();
   expect(await background()).toBe('rgb(255, 255, 255)');
   await page.reload();
@@ -182,7 +206,7 @@ test('text has enough contrast in both modes', async ({ page }) => {
           if (color !== 'rgba(0, 0, 0, 0)') return color;
         }
       };
-      return [...document.querySelectorAll('h2, h3, p, a, button, label span, output, pre, pre b, .index strong')]
+      return [...document.querySelectorAll('h1, h2, h3, p, a:not(.art a), .art span, button, label span, output, pre, pre b, pre i, .index strong')]
         .filter((element) => element.offsetHeight > 0 && !element.closest('.stage, .welcome'))
         .filter((element) => {
           const [one, two] = [getComputedStyle(element).color, background(element)].map(luminance).sort((a, b) => b - a);

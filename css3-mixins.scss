@@ -83,17 +83,32 @@ $-warned: ();
 }
 
 
-/// Sets the opacity of a color. CSS variables and currentColor are left to the
-/// browser, since Sass does not know their value.
+/// Turns 60% into 0.6 and returns any other value unchanged
+/// @access private
+
+@function -opacity($value) {
+  @if meta.type-of($value) == 'number' and math.unit($value) == '%' {
+    @return math.div($value, 100%);
+  }
+
+  @return $value;
+}
+
+
+/// Multiplies the opacity of a color. CSS variables and currentColor are left to
+/// the browser, since Sass does not know their value.
 /// @access private
 
 @function -fade($color, $opacity) {
+  $opacity: -opacity($opacity);
+
   @if $opacity >= 1 {
     @return $color;
   }
 
   @if meta.type-of($color) == 'color' {
-    @return color.change($color, $alpha: $opacity);
+    // Scaling keeps the transparency the color already has.
+    @return color.scale($color, $alpha: ($opacity - 1) * 100%);
   }
 
   @return color-mix(in srgb, #{$color} #{-round($opacity * 100) * 1%}, transparent);
@@ -111,6 +126,37 @@ $-warned: ();
   }
 
   @return $value;
+}
+
+
+/// Whether any of the values contains a CSS variable. Browsers accept every
+/// declaration with a variable in it, so an earlier line is no longer a fallback.
+/// @access private
+
+@function -has-variable($values...) {
+  @each $value in $values {
+    @if string.index(meta.inspect($value), 'var(') {
+      @return true;
+    }
+  }
+
+  @return false;
+}
+
+
+/// Finds the format of a font file from its extension
+/// @access private
+
+@function -font-format($file, $default) {
+  $file: string.to-lower-case($file);
+
+  @each $extension, $format in ('.woff2': 'woff2', '.woff': 'woff', '.ttf': 'truetype', '.otf': 'opentype') {
+    @if string.index($file, $extension) {
+      @return $format;
+    }
+  }
+
+  @return $default;
 }
 
 
@@ -350,13 +396,13 @@ $-warned: ();
   $src: ();
 
   // Before 1.0 the second argument was the Eot file.
-  @if $woff2FileSrc and string.index($woff2FileSrc, '.eot') {
+  @if $woff2FileSrc and string.index(string.to-lower-case($woff2FileSrc), '.eot') {
     @error 'font-face: Eot files are no longer supported, the second argument is now the Woff2 file. Got "#{$woff2FileSrc}".';
   }
 
   @each $format, $file in ('woff2': $woff2FileSrc, 'woff': $woffFileSrc, 'truetype': $ttfFileSrc) {
     @if $file {
-      $src: list.append($src, url($file) format($format), comma);
+      $src: list.append($src, url($file) format(-font-format($file, $format)), comma);
     }
   }
 
@@ -450,6 +496,18 @@ $-warned: ();
 }
 
 
+/// Whether a value is a duration: a number, calc() or a CSS variable
+/// @access private
+
+@function -is-duration($value) {
+  @if meta.type-of($value) == 'string' {
+    @return string.index($value, 'var(') == 1 or string.index($value, 'calc(') == 1;
+  }
+
+  @return meta.type-of($value) == 'number' or meta.type-of($value) == 'calculation';
+}
+
+
 /// Transition
 /// @param {ArgList} $properties [all 0.2s ease-in-out] - One or more transitions,
 ///   or the parts of a single transition as separate arguments
@@ -463,7 +521,7 @@ $-warned: ();
 
   @if list.length($properties) == 0 {
     transition: all $default-duration ease-in-out;
-  } @else if list.length($properties) > 1 and meta.type-of(list.nth($properties, 2)) == 'number' {
+  } @else if list.length($properties) > 1 and -is-duration(list.nth($properties, 2)) and meta.type-of(list.nth($properties, 1)) != 'list' {
     // A lone duration is never a transition of its own, so these are the parts of one.
     transition: #{list.join($properties, (), $separator: space)};
   } @else {
@@ -521,7 +579,7 @@ $-warned: ();
 
 @mixin auto-grid($min: 16rem, $gap: $default-space) {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(#{$min}, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(#{-with-unit($min, 1px)}, 100%), 1fr));
   gap: $gap;
 }
 
@@ -531,7 +589,7 @@ $-warned: ();
 /// @param {Size} $gutter [$default-space] - Minimum space on each side
 
 @mixin wrapper($max: 75rem, $gutter: $default-space) {
-  width: min(#{$max}, 100% - 2 * #{$gutter});
+  width: min(#{-with-unit($max, 1px)}, 100% - 2 * #{-with-unit($gutter, 1px)});
   margin-inline: auto;
 }
 
@@ -568,6 +626,10 @@ $-warned: ();
 
 @function -to-rem($value) {
   @if meta.type-of($value) == 'number' {
+    @if $value == 0 {
+      @return 0rem;
+    }
+
     @if math.unit($value) == 'rem' {
       @return $value;
     }
@@ -626,11 +688,13 @@ $-warned: ();
 
 /// Smooth Shadow - several soft layers instead of one hard edged shadow
 /// @param {Size} $distance [32px] - How far the shadow falls
-/// @param {Number} $opacity [$default-shadow-opacity] - Combined opacity of the layers
+/// @param {Number} $opacity [$default-shadow-opacity] - Combined opacity of the layers, e.g. 0.25 or 25%
 /// @param {Color} $color [$default-shadow-color] - Color
 /// @param {Number} $layers [5] - Number of layers
 
 @mixin smooth-shadow($distance: 32px, $opacity: $default-shadow-opacity, $color: $default-shadow-color, $layers: 5) {
+  $distance: -with-unit($distance, 1px);
+  $opacity: -opacity($opacity);
   $shadows: ();
 
   @for $i from 1 through $layers {
@@ -651,21 +715,32 @@ $-warned: ();
 
 @mixin vivid-gradient($startColor: $default-start-color, $endColor: $default-end-color, $direction: to right) {
   background-color: $startColor;
-  background-image: linear-gradient($direction, $startColor, $endColor);
-  background-image: linear-gradient(#{$direction} in oklch, $startColor, $endColor);
+  background-image: linear-gradient(#{$direction}, $startColor, $endColor);
+
+  @if -has-variable($startColor, $endColor, $direction) {
+    @supports (background-image: linear-gradient(to right in oklch, #000, #fff)) {
+      background-image: linear-gradient(#{$direction} in oklch, $startColor, $endColor);
+    }
+  } @else {
+    background-image: linear-gradient(#{$direction} in oklch, $startColor, $endColor);
+  }
 }
 
 
-/// Gradient Text
+/// Gradient Text - prints in the start color, since browsers leave out backgrounds on paper
 /// @param {Color} $startColor [$default-start-color] - Start Color
 /// @param {Color} $endColor [$default-end-color] - End Color
 /// @param {String} $direction [to right] - Direction or angle
 
 @mixin gradient-text($startColor: $default-start-color, $endColor: $default-end-color, $direction: to right) {
-  background-image: linear-gradient($direction, $startColor, $endColor);
+  background-image: linear-gradient(#{$direction}, $startColor, $endColor);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+
+  @media print {
+    color: $startColor;
+  }
 }
 
 
@@ -682,18 +757,18 @@ $-warned: ();
   border-radius: $radius;
   background:
     linear-gradient($background, $background) padding-box,
-    linear-gradient($direction, $startColor, $endColor) border-box;
+    linear-gradient(#{$direction}, $startColor, $endColor) border-box;
 }
 
 
 /// Glass - blurs whatever is behind the element
 /// @param {Color} $color [#fff] - Tint
-/// @param {Number} $opacity [0.6] - Tint opacity, keep it high enough for text to stay readable
+/// @param {Number} $opacity [0.6] - Tint opacity such as 0.6 or 60%, keep it high enough for text to stay readable
 /// @param {Size} $blur [12px] - Blur
 
 @mixin glass($color: #fff, $opacity: 0.6, $blur: 12px) {
   background-color: -fade($color, $opacity);
-  border: 1px solid -fade($color, math.div($opacity, 2));
+  border: 1px solid -fade($color, math.div(-opacity($opacity), 2));
   -webkit-backdrop-filter: blur($blur) saturate(1.5);
   backdrop-filter: blur($blur) saturate(1.5);
 }
@@ -708,8 +783,9 @@ $-warned: ();
 @mixin light-dark($property, $light, $dark) {
   #{$property}: #{$light};
 
-  // Browsers accept anything in a custom property, so it needs its own check.
-  @if string.index(#{$property}, '--') == 1 {
+  // Browsers accept anything in a custom property or next to a CSS variable, so
+  // those need their own check.
+  @if string.index(#{$property}, '--') == 1 or -has-variable($light, $dark) {
     @supports (color: light-dark(#000, #fff)) {
       #{$property}: light-dark(#{$light}, #{$dark});
     }
@@ -778,8 +854,8 @@ $-warned: ();
     position: absolute;
     top: 50%;
     left: 50%;
-    width: max(100%, #{$size});
-    height: max(100%, #{$size});
+    width: max(100%, #{-with-unit($size, 1px)});
+    height: max(100%, #{-with-unit($size, 1px)});
     transform: translate(-50%, -50%);
   }
 }
@@ -821,18 +897,21 @@ $-warned: ();
 
 
 /// Scroll Reveal - fades and slides an element in as it scrolls into view.
-/// The element is simply visible in browsers without scroll-driven animations
-/// and for people who prefer reduced motion.
+/// The element is simply visible in browsers without scroll-driven animations,
+/// for people who prefer reduced motion and on paper.
 /// @param {Size} $distance [48px] - How far it slides up
 /// @param {String} $end [cover 30%] - Scroll position where it is fully visible
 
 @mixin scroll-reveal($distance: 48px, $end: cover 30%) {
-  @include motion-safe {
-    @supports (animation-timeline: view()) {
-      --scroll-reveal-distance: #{$distance};
-      animation: scroll-reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% $end;
+  // Paper does not scroll, so without the screen check later pages print empty.
+  @media screen {
+    @include motion-safe {
+      @supports (animation-timeline: view()) {
+        --scroll-reveal-distance: #{$distance};
+        animation: scroll-reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% #{$end};
+      }
     }
   }
 

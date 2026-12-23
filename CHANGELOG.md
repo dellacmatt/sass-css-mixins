@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.0.1 (2026-12-23)
+
+### Fixed
+
+- `scroll-reveal` no longer leaves printed pages empty
+- `gradient-text` prints in the start color instead of disappearing
+- Opacity accepts percentages: `glass($opacity: 60%)` used to become fully opaque
+- `vivid-gradient` and `light-dark` keep their fallback in older browsers when a color is a CSS variable
+- `0` works as a size in `wrapper`, `auto-grid`, `tap-target`, `fluid` and `$default-space`. Other plain numbers count as pixels, except in `fluid`
+- `font-face` takes the format from the file extension, so a WOFF file is never announced as WOFF2
+- `smooth-shadow`, `glass` and `background-opacity` keep the transparency a color already has
+- Gradient directions can be quoted, and `transition(color, var(--duration), ease)` is one transition
+
+### Changed
+
+- A new design for the demo page, with one switch between CSS and Sass
+- Tested with Dart Sass 1 and 2
+- Bower is no longer supported
+
 ## 1.0.0 (2026-12-16)
 
 The library is now called `sass-css-mixins`.

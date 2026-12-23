@@ -35,7 +35,7 @@ A Sass library in one file, `css3-mixins.scss`, with a demo page for GitHub Page
 
 - A new mixin has to save several lines, or something easy to get wrong. If plain CSS is as short, leave it out.
 - Loading the library must output no CSS.
-- No warnings from the current Dart Sass.
+- No warnings from the current Dart Sass. The tests run on Sass 1 and 2, and both have to generate the same files.
 - Only add a prefix or fallback that a current browser needs.
 - Put animation behind `motion-safe`.
 - Changing the order or meaning of arguments is a breaking change.
